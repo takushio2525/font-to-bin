@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildSitemap, PAGES, pageUrl, SITE_ORIGIN } from "../pages";
+import { packColumn, packRow } from "../src/core/encode";
+import type { Bit } from "../src/core/types";
 import { THIRD_PARTY_LICENSES_FILE } from "../third-party-licenses";
 
 // 検索エンジン向けの作りの検査。公開ページ（pages.ts の PAGES）ごとに、
@@ -71,12 +73,23 @@ describe.each(pages)("$path", (page) => {
       expect(app.url).toBe(url);
       expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "JPY" });
     } else {
-      const article = nodes.find((n) => n["@type"] === "TechArticle")!;
-      expect(article.mainEntityOfPage).toBe(url);
-      expect(article.dateModified).toBe(page.lastmod);
-      expect(article.headline).toBe(/<h1>([^<]+)<\/h1>/.exec(html)?.[1]);
+      const h1 = /<h1>([^<]+)<\/h1>/.exec(html)?.[1];
+      const parents = [`${SITE_ORIGIN}/`];
+      if (page.path === "/guide/") {
+        // ガイドの入口。記事ではなく、3 つの記事への道しるべ
+        const index = nodes.find((n) => n["@type"] === "CollectionPage")!;
+        expect(index.url).toBe(url);
+        expect(index.dateModified).toBe(page.lastmod);
+        expect(index.name).toBe(h1);
+      } else {
+        const article = nodes.find((n) => n["@type"] === "TechArticle")!;
+        expect(article.mainEntityOfPage).toBe(url);
+        expect(article.dateModified).toBe(page.lastmod);
+        expect(article.headline).toBe(h1);
+        parents.push(`${SITE_ORIGIN}/guide/`);
+      }
       const crumbs = nodes.find((n) => n["@type"] === "BreadcrumbList")!.itemListElement as { item: { "@id": string } }[];
-      expect(crumbs.map((c) => c.item["@id"])).toEqual([`${SITE_ORIGIN}/`, url]);
+      expect(crumbs.map((c) => c.item["@id"])).toEqual([...parents, url]);
     }
   });
 
@@ -123,13 +136,53 @@ describe("トップページ（ツール本体）", () => {
 describe("使い方ガイド", () => {
   const guides = pages.filter((p) => p.path.startsWith("/guide/"));
 
-  it.each(guides.map((g) => [g.path, g] as const))("%s は JS を使わず、本文を HTML に持っている", (_path, g) => {
+  const articleOf = (html: string) => /<article class="guide-article">([\s\S]*?)<\/article>/.exec(html)?.[1] ?? "";
+  const entity = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+
+  it.each(guides.map((g) => [g.path, g] as const))("%s は JS なしで読めて、本文を HTML に持っている", (_path, g) => {
     expect(g.html).not.toContain('type="module"');
-    const article = /<article class="guide-article">([\s\S]*?)<\/article>/.exec(g.html)?.[1] ?? "";
-    expect(visibleText(article).length).toBeGreaterThan(3000);
+    const article = articleOf(g.html);
+    expect(visibleText(article).length).toBeGreaterThan(g.path === "/guide/" ? 1000 : 3000);
     // 見出しは h1 が 1 つで、本文は h2 の節に分かれている
     expect(g.html.match(/<h1>/g)).toHaveLength(1);
     expect((article.match(/<h2 id=/g) ?? []).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("入口のページから、ほかのガイドすべてへ行ける", () => {
+    const index = guides.find((g) => g.path === "/guide/")!;
+    for (const g of guides) expect(index.html).toContain(`href="${g.path}"`);
+  });
+
+  // 載せた配列が本物の出力と同じか。コメントのドット絵を、ツールと同じ関数（src/core/encode.ts）で詰め直して照らす
+  it.each(guides.map((g) => [g.path, g] as const))("%s の配列は、コメントのドット絵を詰めたものと一致する", (path, g) => {
+    const codes = [...g.html.matchAll(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/g)].map((m) => entity(m[1].replace(/<[^>]+>/g, "")));
+    let checked = 0;
+    for (const code of codes) {
+      const chunks = code.split(/(?:\/\/|#) char: /).slice(1);
+      for (const chunk of chunks) {
+        const art = [...chunk.matchAll(/^\s*\/\/ ([.#]+)$/gm)].map((m) => [...m[1]].map((c) => (c === "#" ? 1 : 0)) as Bit[]);
+        const data = chunk.replace(/\/\/.*$/gm, "").split(/[};]/)[0];
+        const bytes = [...data.matchAll(/0x[0-9A-F]{2}\b|0b[01]{8}\b/g)].map((m) => Number(m[0]));
+        if (art.length === 0 || bytes.length === 0) continue;
+        const candidates = [packRow(art, "msb"), packRow(art, "lsb"), packColumn(art, "msb"), packColumn(art, "lsb")];
+        expect(candidates.map((c) => c.join()), chunk.slice(0, 12)).toContain(bytes.join());
+        checked++;
+      }
+    }
+    if (path !== "/guide/") expect(checked).toBeGreaterThan(3);
+  });
+
+  it("図に書いたバイトの値も、見本の文字を詰めたものと一致する", () => {
+    const art = (rows: string[]) => rows.map((r) => [...r].map((c) => (c === "#" ? 1 : 0)) as Bit[]);
+    const hex = (bytes: number[]) => bytes.map((b) => "0x" + b.toString(16).toUpperCase().padStart(2, "0"));
+    const A = art(["...#....", "..#.#...", "..#.#...", "..#.#...", "..###...", "..#.#...", "..#.#...", "........"]);
+    const html = guides.find((g) => g.path === "/guide/output-format/")!.html;
+    const pane = (name: string) =>
+      [...new RegExp(`is-${name}">([\\s\\S]*?)</svg>`).exec(html)![1].matchAll(/>(0x[0-9A-F]{2})</g)].map((m) => m[1]);
+    expect(pane("row-msb")).toEqual(hex(packRow(A, "msb")));
+    expect(pane("row-lsb")).toEqual(hex(packRow(A, "lsb")));
+    expect(pane("col-msb")).toEqual(hex(packColumn(A, "msb")));
+    expect(pane("col-lsb")).toEqual(hex(packColumn(A, "lsb")));
   });
 });
 

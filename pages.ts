@@ -16,21 +16,22 @@ export type Page = {
 };
 
 export const PAGES: Page[] = [
-  { file: "index.html", path: "/", lastmod: "2026-09-29" },
+  { file: "index.html", path: "/", lastmod: "2026-12-23" },
+  { file: "guide/index.html", path: "/guide/", lastmod: "2026-12-23" },
   {
     file: "guide/arduino-oled-misaki/index.html",
     path: "/guide/arduino-oled-misaki/",
-    lastmod: "2026-09-29",
+    lastmod: "2026-12-23",
   },
   {
     file: "guide/led-matrix-max7219/index.html",
     path: "/guide/led-matrix-max7219/",
-    lastmod: "2026-09-29",
+    lastmod: "2026-12-23",
   },
   {
     file: "guide/output-format/index.html",
     path: "/guide/output-format/",
-    lastmod: "2026-09-29",
+    lastmod: "2026-12-23",
   },
 ];
 

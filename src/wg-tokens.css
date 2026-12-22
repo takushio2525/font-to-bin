@@ -1,0 +1,282 @@
+/*
+ * 使い方ガイド（guide/ の下のページ）の色・角丸・字・寸法の値。src/guide.css だけが読む（ツール本体の色は src/index.css）。
+ *
+ *   1. 色の入力 … この 5 つだけを替える。地・線・文字・アクセントの段とダークは、下の式が作る
+ *   2. 骨格     … 明るさの段・半透明の濃さ・角丸・影・字の段。替えない
+ *
+ * ライト / ダークは <html> の class（public/theme-init.js がツールで選んだテーマから付ける）で決まり、
+ * スクリプトが動かないときは OS の設定に従う。
+ */
+
+/* ── 1. 色の入力（冷たい灰に、ロゴの紺） ──────────────────────────── */
+:root {
+  --wg-neutral-h: 250;
+  --wg-neutral-c: 0.008;
+  --wg-accent-h: 252;
+  --wg-accent-c: 0.12;
+  --wg-accent-l: 0.45; /* 白い文字で 4.5:1 以上になる値 */
+}
+
+/* ── 2. 骨格: ライト ─────────────────────────────────────────────── */
+:root,
+[data-theme="light"],
+.light,
+[data-palette] {
+  color-scheme: light;
+
+  /* 地と面（明るさの段は固定。色は入力から） */
+  --wg-ground: oklch(0.967 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h)); /* アプリの窓の地（区画の隙間に見える） */
+  --wg-page: oklch(0.985 calc(var(--wg-neutral-c) * 0.4) var(--wg-neutral-h)); /* 読み物のページの地 */
+  --wg-surface: oklch(0.995 calc(var(--wg-neutral-c) * 0.25) var(--wg-neutral-h)); /* アプリの区画の面（不透明） */
+  --wg-raised: oklch(1 0 0); /* 浮く面（メニュー・ダイアログ・入力中の欄・作文欄） */
+  --wg-sunken: oklch(0.965 calc(var(--wg-neutral-c) * 0.5) var(--wg-neutral-h)); /* 区画の中の沈んだ面（コード・ツールの結果） */
+  --wg-well: oklch(0.962 calc(var(--wg-neutral-c) * 0.5) var(--wg-neutral-h)); /* 読み物の地の上の一段違う面（コード・お知らせの枠） */
+  --wg-thumb: oklch(1 0 0); /* 切り替えの選んだつまみ */
+
+  /* 墨の半透明（地が変わっても同じ濃さに見える）。濃さ（/ の後ろ）は固定 */
+  --wg-hover: oklch(0.45 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.07);
+  --wg-selected: oklch(0.45 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.11);
+  --wg-line: oklch(0.45 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.12); /* 区切り・枠の既定 */
+  --wg-line-strong: oklch(0.45 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.2); /* 入力欄・チップの枠・引用の線 */
+
+  /* 文字 */
+  --wg-fg: oklch(0.23 var(--wg-neutral-c) var(--wg-neutral-h)); /* 見出し・操作の文字 */
+  --wg-fg-2: oklch(0.33 var(--wg-neutral-c) var(--wg-neutral-h)); /* 読み物の本文 */
+  --wg-fg-muted: oklch(0.47 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h)); /* 補足（地で 6.5:1） */
+  --wg-fg-subtle: oklch(0.6 var(--wg-neutral-c) var(--wg-neutral-h)); /* アイコン・目印・区切りの点だけ（文字には使わない） */
+
+  /* アクセント（1 色だけ。主のボタン・リンク・フォーカス・選んだ印にだけ使う） */
+  --wg-accent: oklch(var(--wg-accent-l) var(--wg-accent-c) var(--wg-accent-h)); /* 主のボタンの地 */
+  --wg-accent-hover: oklch(calc(var(--wg-accent-l) - 0.05) var(--wg-accent-c) var(--wg-accent-h));
+  --wg-accent-fg: oklch(0.99 0 0);
+  --wg-accent-soft: oklch(var(--wg-accent-l) var(--wg-accent-c) var(--wg-accent-h) / 0.12); /* 自分の吹き出し・選んだ行の淡い地・文字の選択 */
+  --wg-accent-text: oklch(calc(var(--wg-accent-l) - 0.07) var(--wg-accent-c) var(--wg-accent-h)); /* リンク・アクセントの文字 */
+  --wg-focus: oklch(calc(var(--wg-accent-l) + 0.05) var(--wg-accent-c) var(--wg-accent-h) / 0.55); /* フォーカスの輪 */
+
+  /* 反転（選んだチップ・トースト） */
+  --wg-inverse: oklch(0.25 var(--wg-neutral-c) var(--wg-neutral-h));
+  --wg-inverse-fg: oklch(0.98 calc(var(--wg-neutral-c) * 0.4) var(--wg-neutral-h));
+
+  /* 状態の色（意味で決まっている色。アクセントと色相が近いときの扱いは color.md）。色だけに頼らず、文字かアイコンの形を添える
+     点・塗りに使う色と、文字に使う色（*-text。地に対して 4.5:1 以上）を分ける */
+  --wg-ok: oklch(0.66 0.15 150);
+  --wg-warn: oklch(0.74 0.15 75);
+  --wg-danger: oklch(0.55 0.19 27); /* 危険の塗り（白い文字で 5.3:1） */
+  --wg-info: oklch(0.62 0.16 255);
+  --wg-ok-text: oklch(0.5 0.14 150);
+  --wg-warn-text: oklch(0.52 0.12 70);
+  --wg-danger-text: oklch(0.53 0.19 27);
+  --wg-info-text: oklch(0.5 0.15 255);
+  --wg-off: oklch(0.66 0.01 var(--wg-neutral-h));
+  --wg-notice: oklch(0.8 0.13 85 / 0.3); /* 注意の帯の地 */
+  --wg-notice-fg: oklch(0.42 0.09 65); /* 注意の帯の文字 */
+
+  /* 図表の系列（明るさと彩度をそろえ、色相を回した 8 色。1 色目はアクセントそのもの） */
+  --wg-series-1: oklch(var(--wg-accent-l) var(--wg-accent-c) var(--wg-accent-h)); /* アクセントと同じ */
+  --wg-series-2: oklch(0.6 0.15 calc(var(--wg-accent-h) + 255));
+  --wg-series-3: oklch(0.62 0.16 calc(var(--wg-accent-h) + 150));
+  --wg-series-4: oklch(0.56 0.17 calc(var(--wg-accent-h) + 65));
+  --wg-series-5: oklch(0.6 0.12 calc(var(--wg-accent-h) + 305));
+  --wg-series-6: oklch(0.64 0.14 calc(var(--wg-accent-h) + 200));
+  --wg-series-7: oklch(0.58 0.18 calc(var(--wg-accent-h) + 120));
+  --wg-series-8: oklch(0.56 0.12 calc(var(--wg-accent-h) + 30));
+
+  /* 透け（ガラスは枠だけ: ツールバー・区画の見出し・固定ヘッダー・下のタブの帯） */
+  --wg-glass: oklch(0.995 calc(var(--wg-neutral-c) * 0.4) var(--wg-neutral-h) / 0.66); /* アプリの帯 */
+  --wg-glass-border: oklch(1 0 0 / 0.6);
+  --wg-glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.7); /* 上辺の光 */
+  --wg-glass-blur: blur(20px) saturate(170%);
+  --wg-header: oklch(0.985 calc(var(--wg-neutral-c) * 0.4) var(--wg-neutral-h) / 0.82); /* 読み物の固定ヘッダー（ページの地を透かす） */
+  --wg-overlay: oklch(0 0 0 / 0.35); /* ダイアログの下に敷く幕 */
+  --wg-overlay-blur: blur(2px);
+
+  /* 影（浮くものだけ。カード・一覧には付けない） */
+  --wg-shadow-panel:
+    0 0 0 0.5px oklch(0.3 0.01 var(--wg-neutral-h) / 0.08), 0 1px 2px oklch(0.3 0.01 var(--wg-neutral-h) / 0.06),
+    0 10px 30px -14px oklch(0.3 0.01 var(--wg-neutral-h) / 0.22); /* アプリの区画 */
+  --wg-shadow-pop:
+    0 0 0 0.5px oklch(0.3 0.01 var(--wg-neutral-h) / 0.12), 0 8px 24px -8px oklch(0.3 0.01 var(--wg-neutral-h) / 0.22); /* メニュー・ダイアログ・トースト */
+  --wg-shadow-thumb:
+    0 0 0 0.5px oklch(0.3 0.01 var(--wg-neutral-h) / 0.12), 0 1px 2px oklch(0.3 0.01 var(--wg-neutral-h) / 0.1); /* 切り替えのつまみ */
+
+  /* 角丸（役割で選ぶ） */
+  --wg-radius-inline: 5px; /* インラインのコード・kbd */
+  --wg-radius-control: 8px; /* ボタン・入力欄・チップ・切り替えの項目・メニューの項目 */
+  --wg-radius-group: 10px; /* 操作をまとめる入れ物（切り替えの入れ物）・画像 */
+  --wg-radius-card: 12px; /* カード・メニュー・ポップオーバー・小さいダイアログ・作文欄 */
+  --wg-radius-pane: 16px; /* アプリの区画・大きい窓（設定）・吹き出し */
+
+  /* 文字（ブランドのフォントは使わない。OS の書体） */
+  --wg-font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI",
+    "Yu Gothic UI", "Noto Sans JP", Meiryo, system-ui, sans-serif;
+  --wg-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Hiragino Sans", monospace;
+  --wg-text-label: 11px; /* 群の小見出し・件数・kbd */
+  --wg-text-note: 12px; /* 補足・説明・表の見出し */
+  --wg-text-meta: 12.5px; /* 日付・分類・ツリーの行 */
+  --wg-text-ui: 13px; /* ボタン・タブ・入力・チャットの本文・表の中身 */
+  --wg-text-body: 14px; /* アプリの本文の既定・カードの要約 */
+  --wg-text-title: 15px; /* ダイアログ・空の状態・設定の見出し */
+  --wg-text-prose: 16px; /* 読み物の本文（640px 以上は 17px） */
+  --wg-text-lead: 17px; /* 区切りの見出し・記事の要約 */
+  --wg-text-headline: 26px; /* ページの見出し（640px 以上は 30px） */
+  --wg-text-display: 28px; /* 記事の題（640px 以上は 34px） */
+  --wg-leading-ui: 1.45;
+  --wg-leading-meta: 1.5;
+  --wg-leading-body: 1.7;
+  --wg-leading-prose: 1.95; /* 日本語の本文。英語は 1.75 */
+  --wg-leading-heading: 1.4;
+
+  /* 寸法（4px の刻み。半端は 2px） */
+  --wg-control-sm: 28px; /* 小さい操作（切り替えの項目・小さいアイコンのボタン・絞り込みの欄） */
+  --wg-control: 32px; /* ボタン・入力欄・チップの既定 */
+  --wg-control-lg: 36px; /* 大きいタブ・メニューの項目の最低の高さ */
+  --wg-touch: 44px; /* タッチ（pointer: coarse）で押せる最低の大きさ */
+  --wg-bar: 44px; /* アプリの区画の見出し */
+  --wg-header-h: 56px; /* 読み物の固定ヘッダー */
+  --wg-gutter: 8px; /* アプリの区画どうし・窓の縁の隙間 */
+  --wg-content-w: 76rem; /* 読み物の外枠の幅 */
+  --wg-article-w: 44rem; /* 記事の本文の列 */
+
+  /* 動き（色の移り変わりは fast、区画の開閉と出入りは panel） */
+  --wg-dur-fast: 140ms;
+  --wg-dur-panel: 220ms;
+  --wg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── 2. 骨格: ダーク（OS がダーク） ──────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light),
+  :root:not([data-theme="light"]):not(.light) [data-palette]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --wg-ground: oklch(0.218 calc(var(--wg-neutral-c) * 0.3) var(--wg-neutral-h));
+    --wg-page: oklch(0.215 calc(var(--wg-neutral-c) * 0.5) var(--wg-neutral-h));
+    --wg-surface: oklch(0.235 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+    --wg-raised: oklch(0.275 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h));
+    --wg-sunken: oklch(0.19 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+    --wg-well: oklch(0.245 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+    --wg-thumb: oklch(0.33 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h));
+    --wg-hover: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.07);
+    --wg-selected: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.11);
+    --wg-line: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.1);
+    --wg-line-strong: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.17);
+    --wg-fg: oklch(0.93 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+    --wg-fg-2: oklch(0.86 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h));
+    --wg-fg-muted: oklch(0.72 var(--wg-neutral-c) var(--wg-neutral-h));
+    --wg-fg-subtle: oklch(0.58 var(--wg-neutral-c) var(--wg-neutral-h));
+    --wg-accent: oklch(var(--wg-accent-l) var(--wg-accent-c) var(--wg-accent-h));
+    --wg-accent-hover: oklch(calc(var(--wg-accent-l) + 0.05) var(--wg-accent-c) var(--wg-accent-h));
+    --wg-accent-fg: oklch(0.99 0 0);
+    --wg-accent-soft: oklch(0.7 calc(var(--wg-accent-c) * 0.87) var(--wg-accent-h) / 0.16);
+    --wg-accent-text: oklch(0.78 calc(var(--wg-accent-c) * 0.73) var(--wg-accent-h));
+    --wg-focus: oklch(0.72 calc(var(--wg-accent-c) * 0.87) var(--wg-accent-h) / 0.6);
+    --wg-inverse: oklch(0.93 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+    --wg-inverse-fg: oklch(0.21 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+    --wg-ok-text: oklch(0.74 0.14 150);
+    --wg-warn-text: oklch(0.8 0.13 75);
+    --wg-danger-text: oklch(0.72 0.16 27);
+    --wg-info-text: oklch(0.74 0.12 255);
+    --wg-off: oklch(0.55 0.01 var(--wg-neutral-h));
+    --wg-notice: oklch(0.8 0.13 85 / 0.14);
+    --wg-notice-fg: oklch(0.88 0.1 85);
+    --wg-series-1: oklch(0.72 calc(var(--wg-accent-c) * 0.87) var(--wg-accent-h));
+    --wg-series-2: oklch(0.74 0.14 calc(var(--wg-accent-h) + 255));
+    --wg-series-3: oklch(0.76 0.14 calc(var(--wg-accent-h) + 155));
+    --wg-series-4: oklch(0.72 0.15 calc(var(--wg-accent-h) + 65));
+    --wg-series-5: oklch(0.76 0.11 calc(var(--wg-accent-h) + 305));
+    --wg-series-6: oklch(0.8 0.13 calc(var(--wg-accent-h) + 200));
+    --wg-series-7: oklch(0.72 0.16 calc(var(--wg-accent-h) + 120));
+    --wg-series-8: oklch(0.72 0.11 calc(var(--wg-accent-h) + 30));
+    --wg-glass: oklch(0.24 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h) / 0.62);
+    --wg-glass-border: oklch(1 0 0 / 0.08);
+    --wg-glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.07);
+    --wg-header: oklch(0.215 calc(var(--wg-neutral-c) * 0.5) var(--wg-neutral-h) / 0.8);
+    --wg-shadow-panel: 0 0 0 0.5px oklch(0 0 0 / 0.5), 0 10px 30px -14px oklch(0 0 0 / 0.6);
+    --wg-shadow-pop: 0 0 0 0.5px oklch(0 0 0 / 0.55), 0 10px 28px -8px oklch(0 0 0 / 0.6);
+    --wg-shadow-thumb: 0 0 0 0.5px oklch(0 0 0 / 0.5), 0 1px 2px oklch(0 0 0 / 0.4);
+  }
+}
+
+/* ── 2. 骨格: ダーク（明示。上と同じ値） ──────────────────────────── */
+[data-theme="dark"],
+.dark,
+[data-theme="dark"] [data-palette]:not([data-theme="light"]),
+.dark [data-palette]:not(.light) {
+  color-scheme: dark;
+  --wg-ground: oklch(0.218 calc(var(--wg-neutral-c) * 0.3) var(--wg-neutral-h));
+  --wg-page: oklch(0.215 calc(var(--wg-neutral-c) * 0.5) var(--wg-neutral-h));
+  --wg-surface: oklch(0.235 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+  --wg-raised: oklch(0.275 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h));
+  --wg-sunken: oklch(0.19 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+  --wg-well: oklch(0.245 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+  --wg-thumb: oklch(0.33 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h));
+  --wg-hover: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.07);
+  --wg-selected: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.11);
+  --wg-line: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.1);
+  --wg-line-strong: oklch(0.9 calc(var(--wg-neutral-c) * 1.25) var(--wg-neutral-h) / 0.17);
+  --wg-fg: oklch(0.93 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+  --wg-fg-2: oklch(0.86 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h));
+  --wg-fg-muted: oklch(0.72 var(--wg-neutral-c) var(--wg-neutral-h));
+  --wg-fg-subtle: oklch(0.58 var(--wg-neutral-c) var(--wg-neutral-h));
+  --wg-accent: oklch(var(--wg-accent-l) var(--wg-accent-c) var(--wg-accent-h));
+  --wg-accent-hover: oklch(calc(var(--wg-accent-l) + 0.05) var(--wg-accent-c) var(--wg-accent-h));
+  --wg-accent-fg: oklch(0.99 0 0);
+  --wg-accent-soft: oklch(0.7 calc(var(--wg-accent-c) * 0.87) var(--wg-accent-h) / 0.16);
+  --wg-accent-text: oklch(0.78 calc(var(--wg-accent-c) * 0.73) var(--wg-accent-h));
+  --wg-focus: oklch(0.72 calc(var(--wg-accent-c) * 0.87) var(--wg-accent-h) / 0.6);
+  --wg-inverse: oklch(0.93 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+  --wg-inverse-fg: oklch(0.21 calc(var(--wg-neutral-c) * 0.6) var(--wg-neutral-h));
+  --wg-ok-text: oklch(0.74 0.14 150);
+  --wg-warn-text: oklch(0.8 0.13 75);
+  --wg-danger-text: oklch(0.72 0.16 27);
+  --wg-info-text: oklch(0.74 0.12 255);
+  --wg-off: oklch(0.55 0.01 var(--wg-neutral-h));
+  --wg-notice: oklch(0.8 0.13 85 / 0.14);
+  --wg-notice-fg: oklch(0.88 0.1 85);
+  --wg-series-1: oklch(0.72 calc(var(--wg-accent-c) * 0.87) var(--wg-accent-h));
+  --wg-series-2: oklch(0.74 0.14 calc(var(--wg-accent-h) + 255));
+  --wg-series-3: oklch(0.76 0.14 calc(var(--wg-accent-h) + 155));
+  --wg-series-4: oklch(0.72 0.15 calc(var(--wg-accent-h) + 65));
+  --wg-series-5: oklch(0.76 0.11 calc(var(--wg-accent-h) + 305));
+  --wg-series-6: oklch(0.8 0.13 calc(var(--wg-accent-h) + 200));
+  --wg-series-7: oklch(0.72 0.16 calc(var(--wg-accent-h) + 120));
+  --wg-series-8: oklch(0.72 0.11 calc(var(--wg-accent-h) + 30));
+  --wg-glass: oklch(0.24 calc(var(--wg-neutral-c) * 0.75) var(--wg-neutral-h) / 0.62);
+  --wg-glass-border: oklch(1 0 0 / 0.08);
+  --wg-glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.07);
+  --wg-header: oklch(0.215 calc(var(--wg-neutral-c) * 0.5) var(--wg-neutral-h) / 0.8);
+  --wg-shadow-panel: 0 0 0 0.5px oklch(0 0 0 / 0.5), 0 10px 30px -14px oklch(0 0 0 / 0.6);
+  --wg-shadow-pop: 0 0 0 0.5px oklch(0 0 0 / 0.55), 0 10px 28px -8px oklch(0 0 0 / 0.6);
+  --wg-shadow-thumb: 0 0 0 0.5px oklch(0 0 0 / 0.5), 0 1px 2px oklch(0 0 0 / 0.4);
+}
+
+/* ガラスをやめる（不透明な面に倒す）。ダークより後ろに置き、必ずこちらを勝たせる */
+[data-glass="off"] {
+  --wg-glass: var(--wg-sunken);
+  --wg-glass-border: var(--wg-line);
+  --wg-glass-highlight: none;
+  --wg-glass-blur: none;
+  --wg-header: var(--wg-page);
+  --wg-overlay-blur: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --wg-glass: var(--wg-sunken);
+    --wg-glass-border: var(--wg-line);
+    --wg-glass-highlight: none;
+    --wg-glass-blur: none;
+    --wg-header: var(--wg-page);
+    --wg-overlay-blur: none;
+  }
+}
+
+/* 動きを止める */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wg-dur-fast: 0ms;
+    --wg-dur-panel: 0ms;
+  }
+}
+[data-reduce-motion="always"] {
+  --wg-dur-fast: 0ms;
+  --wg-dur-panel: 0ms;
+}

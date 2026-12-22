@@ -10,27 +10,29 @@
     <!-- Cookie 同意と GA4 はツール本体（/index.html）と同じ順番で読む（ga-config.js が先で同期・consent.js は async。gtag.js は consent.js が差し込む） -->
     <script src="/ga-config.js"></script>
     <script async src="https://takushio2525.com/consent/consent.js" data-ga-id="G-30GVXMB0GH"></script>
+    <!-- コードの「コピー」ボタンを足すだけ。動かなくても本文はすべて読める -->
+    <script defer src="/guide-copy.js"></script>
     <meta name="google-adsense-account" content="ca-pub-3136871606832456" />
 
     <title>8×8 LED マトリクス（MAX7219）に文字を表示する：ドットフォントを 1 文字 8 バイトの配列にする | Font to Binary Converter</title>
-    <meta name="description" content="8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を LedControl の setRow で 1 行ずつ送る方法と、列方向の配列で文字を流す方法を、ツールの実際の出力とスケッチで説明します。" />
+    <meta name="description" content="8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を作り、LedControl の setRow で 1 文字ずつ出すスケッチと、横に流すスケッチ、向きが合わないときの直し方を説明します。" />
     <link rel="canonical" href="https://font-to-bin.takushio2525.com/guide/led-matrix-max7219/" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Font to Binary Converter" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content="8×8 LED マトリクス（MAX7219）に文字を表示する：ドットフォントを 1 文字 8 バイトの配列にする" />
-    <meta property="og:description" content="8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を LedControl の setRow で 1 行ずつ送る方法と、列方向の配列で文字を流す方法を、ツールの実際の出力とスケッチで説明します。" />
+    <meta property="og:description" content="8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を作り、LedControl の setRow で 1 文字ずつ出すスケッチと、横に流すスケッチ、向きが合わないときの直し方を説明します。" />
     <meta property="og:url" content="https://font-to-bin.takushio2525.com/guide/led-matrix-max7219/" />
     <meta property="og:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Font to Binary Converter の操作画面" />
     <meta property="article:published_time" content="2026-09-29" />
-    <meta property="article:modified_time" content="2026-09-29" />
+    <meta property="article:modified_time" content="2026-12-23" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="8×8 LED マトリクス（MAX7219）に文字を表示する：ドットフォントを 1 文字 8 バイトの配列にする" />
-    <meta name="twitter:description" content="8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を LedControl の setRow で 1 行ずつ送る方法と、列方向の配列で文字を流す方法を、ツールの実際の出力とスケッチで説明します。" />
+    <meta name="twitter:description" content="8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を作り、LedControl の setRow で 1 文字ずつ出すスケッチと、横に流すスケッチ、向きが合わないときの直し方を説明します。" />
     <meta name="twitter:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,10 +46,10 @@
           {
             "@type": "TechArticle",
             "@id": "https://font-to-bin.takushio2525.com/guide/led-matrix-max7219/#article",
-            "headline": "8×8 LED マトリクス（MAX7219）に文字を表示する：ドットフォントを 1 文字 8 バイトの配列にする",
-            "description": "8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を LedControl の setRow で 1 行ずつ送る方法と、列方向の配列で文字を流す方法を、ツールの実際の出力とスケッチで説明します。",
+            "headline": "8×8 LED マトリクス（MAX7219）に文字を表示する",
+            "description": "8×8 の LED マトリクス（MAX7219）に日本語や英字を出す方法。1 文字 8 バイトの配列を作り、LedControl の setRow で 1 文字ずつ出すスケッチと、横に流すスケッチ、向きが合わないときの直し方を説明します。",
             "datePublished": "2026-09-29",
-            "dateModified": "2026-09-29",
+            "dateModified": "2026-12-23",
             "inLanguage": "ja",
             "author": {
               "@id": "https://takushio2525.com/#person"
@@ -95,11 +97,21 @@
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "8×8 LED マトリクスに文字を出す",
+                "name": "使い方",
+                "item": {
+                  "@type": "WebPage",
+                  "@id": "https://font-to-bin.takushio2525.com/guide/",
+                  "name": "使い方"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "LED マトリクスに文字を出す",
                 "item": {
                   "@type": "WebPage",
                   "@id": "https://font-to-bin.takushio2525.com/guide/led-matrix-max7219/",
-                  "name": "8×8 LED マトリクスに文字を出す"
+                  "name": "LED マトリクスに文字を出す"
                 }
               }
             ]
@@ -124,258 +136,237 @@
     </script>
   </head>
   <body>
-    <header class="border-b bg-card/50">
-      <div class="container mx-auto flex h-14 items-center justify-between gap-3 px-4">
-        <a href="/" class="flex min-w-0 items-center gap-2 font-bold">
-          <img src="/favicon.svg" width="28" height="28" alt="" />
-          <span class="truncate">Font to Binary Converter</span>
-        </a>
-        <a href="/" class="shrink-0 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90">ツールを開く</a>
+    <header class="g-head">
+      <div class="g-wrap">
+        <a class="g-logo" href="/"><img src="/favicon.svg" width="26" height="26" alt="" /><span>Font to Binary Converter</span></a>
+        <a class="g-nav" href="/guide/">使い方</a>
+        <a class="g-btn" href="/">ツールを開く</a>
       </div>
     </header>
 
-    <main class="container mx-auto px-4 py-6">
-      <nav aria-label="パンくずリスト" class="mb-5 text-xs text-muted-foreground">
-        <ol class="flex flex-wrap items-center gap-1">
-          <li><a class="underline hover:text-foreground" href="/">Font to Binary Converter</a></li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page">8×8 LED マトリクスに文字を出す</li>
-        </ol>
-      </nav>
-
+    <main class="g-wrap">
       <div class="guide-layout">
         <article class="guide-article">
-          <h1>8×8 LED マトリクス（MAX7219）に文字を表示する：ドットフォントを 1 文字 8 バイトの配列にする</h1>
-          <p class="guide-meta">
-            公開: <time datetime="2026-09-29">2026/09/29</time>
-            
-            · 作者: <a href="https://takushio2525.com/">takushio2525</a>
-          </p>
-          <p class="guide-lead">
-            8×8 の LED マトリクスに文字を出すときは、1 文字を「8 行 × 8 ドット」の点灯パターンとして持ちます。横 1 行の 8 個の LED を 1 バイトの 8 ビットに対応させれば、1 文字はちょうど 8 バイトです。この記事では、Font to Binary Converter で美咲フォント 8×8 の配列を作り、MAX7219 を載せた LED マトリクスのモジュールに表示するまでを説明します。
-          </p>
+          <nav class="g-crumb" aria-label="パンくずリスト">
+            <ol>
+              <li><a href="/">Font to Binary Converter</a></li>
+              <li aria-hidden="true">›</li>
+              <li><a href="/guide/">使い方</a></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page">LED マトリクスに文字を出す</li>
+            </ol>
+          </nav>
+          <h1>8×8 LED マトリクス（MAX7219）に文字を表示する</h1>
+          <p class="g-meta"><time datetime="2026-09-29">2026/09/29</time> 公開・<time datetime="2026-12-23">2026/12/23</time> 更新・作者 <a href="https://takushio2525.com/">takushio2525</a></p>
+          <p class="g-lead">横に並んだ LED 8 個を 1 バイトにすると、1 文字はちょうど 8 バイトです。その配列をツールで作り、1 文字ずつ出す方法と、長い言葉を横に流す方法を順に説明します。</p>
 
-          <div class="glyph-figs"><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「ハ」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>ハ</span></span><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「ロ」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>ロ</span></span><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「ー」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="0" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>ー</span></span></div>
+          <figure class="g-fig">
+            <div class="g-stage"><div class="led-box"><svg class="led" viewBox="0 0 160 160" role="img" aria-label="8×8 の LED に「ハロー」が右から左へ流れる"><rect class="dev-screen" width="160" height="160"/><circle class="dev-led-off" cx="10" cy="10" r="8"/><circle class="dev-led-off" cx="10" cy="30" r="8"/><circle class="dev-led-off" cx="10" cy="50" r="8"/><circle class="dev-led-off" cx="10" cy="70" r="8"/><circle class="dev-led-off" cx="10" cy="90" r="8"/><circle class="dev-led-off" cx="10" cy="110" r="8"/><circle class="dev-led-off" cx="10" cy="130" r="8"/><circle class="dev-led-off" cx="10" cy="150" r="8"/><circle class="dev-led-off" cx="30" cy="10" r="8"/><circle class="dev-led-off" cx="30" cy="30" r="8"/><circle class="dev-led-off" cx="30" cy="50" r="8"/><circle class="dev-led-off" cx="30" cy="70" r="8"/><circle class="dev-led-off" cx="30" cy="90" r="8"/><circle class="dev-led-off" cx="30" cy="110" r="8"/><circle class="dev-led-off" cx="30" cy="130" r="8"/><circle class="dev-led-off" cx="30" cy="150" r="8"/><circle class="dev-led-off" cx="50" cy="10" r="8"/><circle class="dev-led-off" cx="50" cy="30" r="8"/><circle class="dev-led-off" cx="50" cy="50" r="8"/><circle class="dev-led-off" cx="50" cy="70" r="8"/><circle class="dev-led-off" cx="50" cy="90" r="8"/><circle class="dev-led-off" cx="50" cy="110" r="8"/><circle class="dev-led-off" cx="50" cy="130" r="8"/><circle class="dev-led-off" cx="50" cy="150" r="8"/><circle class="dev-led-off" cx="70" cy="10" r="8"/><circle class="dev-led-off" cx="70" cy="30" r="8"/><circle class="dev-led-off" cx="70" cy="50" r="8"/><circle class="dev-led-off" cx="70" cy="70" r="8"/><circle class="dev-led-off" cx="70" cy="90" r="8"/><circle class="dev-led-off" cx="70" cy="110" r="8"/><circle class="dev-led-off" cx="70" cy="130" r="8"/><circle class="dev-led-off" cx="70" cy="150" r="8"/><circle class="dev-led-off" cx="90" cy="10" r="8"/><circle class="dev-led-off" cx="90" cy="30" r="8"/><circle class="dev-led-off" cx="90" cy="50" r="8"/><circle class="dev-led-off" cx="90" cy="70" r="8"/><circle class="dev-led-off" cx="90" cy="90" r="8"/><circle class="dev-led-off" cx="90" cy="110" r="8"/><circle class="dev-led-off" cx="90" cy="130" r="8"/><circle class="dev-led-off" cx="90" cy="150" r="8"/><circle class="dev-led-off" cx="110" cy="10" r="8"/><circle class="dev-led-off" cx="110" cy="30" r="8"/><circle class="dev-led-off" cx="110" cy="50" r="8"/><circle class="dev-led-off" cx="110" cy="70" r="8"/><circle class="dev-led-off" cx="110" cy="90" r="8"/><circle class="dev-led-off" cx="110" cy="110" r="8"/><circle class="dev-led-off" cx="110" cy="130" r="8"/><circle class="dev-led-off" cx="110" cy="150" r="8"/><circle class="dev-led-off" cx="130" cy="10" r="8"/><circle class="dev-led-off" cx="130" cy="30" r="8"/><circle class="dev-led-off" cx="130" cy="50" r="8"/><circle class="dev-led-off" cx="130" cy="70" r="8"/><circle class="dev-led-off" cx="130" cy="90" r="8"/><circle class="dev-led-off" cx="130" cy="110" r="8"/><circle class="dev-led-off" cx="130" cy="130" r="8"/><circle class="dev-led-off" cx="130" cy="150" r="8"/><circle class="dev-led-off" cx="150" cy="10" r="8"/><circle class="dev-led-off" cx="150" cy="30" r="8"/><circle class="dev-led-off" cx="150" cy="50" r="8"/><circle class="dev-led-off" cx="150" cy="70" r="8"/><circle class="dev-led-off" cx="150" cy="90" r="8"/><circle class="dev-led-off" cx="150" cy="110" r="8"/><circle class="dev-led-off" cx="150" cy="130" r="8"/><circle class="dev-led-off" cx="150" cy="150" r="8"/><g class="led-strip"><circle class="dev-led-on" cx="210" cy="10" r="8"/><circle class="dev-led-on" cx="250" cy="10" r="8"/><circle class="dev-led-on" cx="210" cy="30" r="8"/><circle class="dev-led-on" cx="270" cy="30" r="8"/><circle class="dev-led-on" cx="210" cy="50" r="8"/><circle class="dev-led-on" cx="270" cy="50" r="8"/><circle class="dev-led-on" cx="190" cy="70" r="8"/><circle class="dev-led-on" cx="270" cy="70" r="8"/><circle class="dev-led-on" cx="190" cy="90" r="8"/><circle class="dev-led-on" cx="290" cy="90" r="8"/><circle class="dev-led-on" cx="190" cy="110" r="8"/><circle class="dev-led-on" cx="290" cy="110" r="8"/><circle class="dev-led-on" cx="170" cy="130" r="8"/><circle class="dev-led-on" cx="290" cy="130" r="8"/><circle class="dev-led-on" cx="330" cy="30" r="8"/><circle class="dev-led-on" cx="350" cy="30" r="8"/><circle class="dev-led-on" cx="370" cy="30" r="8"/><circle class="dev-led-on" cx="390" cy="30" r="8"/><circle class="dev-led-on" cx="410" cy="30" r="8"/><circle class="dev-led-on" cx="430" cy="30" r="8"/><circle class="dev-led-on" cx="450" cy="30" r="8"/><circle class="dev-led-on" cx="330" cy="50" r="8"/><circle class="dev-led-on" cx="450" cy="50" r="8"/><circle class="dev-led-on" cx="330" cy="70" r="8"/><circle class="dev-led-on" cx="450" cy="70" r="8"/><circle class="dev-led-on" cx="330" cy="90" r="8"/><circle class="dev-led-on" cx="450" cy="90" r="8"/><circle class="dev-led-on" cx="330" cy="110" r="8"/><circle class="dev-led-on" cx="450" cy="110" r="8"/><circle class="dev-led-on" cx="330" cy="130" r="8"/><circle class="dev-led-on" cx="350" cy="130" r="8"/><circle class="dev-led-on" cx="370" cy="130" r="8"/><circle class="dev-led-on" cx="390" cy="130" r="8"/><circle class="dev-led-on" cx="410" cy="130" r="8"/><circle class="dev-led-on" cx="430" cy="130" r="8"/><circle class="dev-led-on" cx="450" cy="130" r="8"/><circle class="dev-led-on" cx="490" cy="50" r="8"/><circle class="dev-led-on" cx="510" cy="70" r="8"/><circle class="dev-led-on" cx="530" cy="70" r="8"/><circle class="dev-led-on" cx="550" cy="70" r="8"/><circle class="dev-led-on" cx="570" cy="70" r="8"/><circle class="dev-led-on" cx="590" cy="70" r="8"/><circle class="dev-led-on" cx="610" cy="70" r="8"/></g></svg><label class="g-push"><input type="checkbox" /><span>もう一度流す</span></label></div></div>
+            <figcaption>「ハロー」を流したところ。このページの 2 つ目のスケッチも、だいたいこの速さで流れます。</figcaption>
+          </figure>
 
           <section>
-            <h2 id="idea">1 文字 = 8 バイトの考え方</h2>
-            <p>「ロ」を例にすると、上の行から順に、点灯する LED を 1、消える LED を 0 にして 8 ビットの数にしたものが 1 行ぶんのデータです。左端の LED を最上位ビット（<code>bit7</code>）に置いています。</p>
-            <table><thead><tr><th>行</th><th>ドット（# が点灯）</th><th>2 進</th><th>16 進</th></tr></thead><tbody><tr><td>0</td><td><code>........</code></td><td><code>0b00000000</code></td><td><code>0x00</code></td></tr><tr><td>1</td><td><code>#######.</code></td><td><code>0b11111110</code></td><td><code>0xFE</code></td></tr><tr><td>2</td><td><code>#.....#.</code></td><td><code>0b10000010</code></td><td><code>0x82</code></td></tr><tr><td>3</td><td><code>#.....#.</code></td><td><code>0b10000010</code></td><td><code>0x82</code></td></tr><tr><td>4</td><td><code>#.....#.</code></td><td><code>0b10000010</code></td><td><code>0x82</code></td></tr><tr><td>5</td><td><code>#.....#.</code></td><td><code>0b10000010</code></td><td><code>0x82</code></td></tr><tr><td>6</td><td><code>#######.</code></td><td><code>0b11111110</code></td><td><code>0xFE</code></td></tr><tr><td>7</td><td><code>........</code></td><td><code>0b00000000</code></td><td><code>0x00</code></td></tr></tbody></table>
-            <p>この 8 個の数を上の行から順に並べたものが、「ロ」1 文字のデータです。</p>
+            <h2 id="idea">1 文字が 8 バイトになる仕組み</h2>
+            <p>光らせる LED を 1、消す LED を 0 にして、横 1 行を 8 桁の 2 進数として読みます。左端が一番上の桁です。それを上の行から 8 回繰り返したものが、1 文字のデータになります。</p>
+            <figure class="g-fig">
+            <div class="g-stage"><svg class="pack" viewBox="0 0 402 238" role="img" aria-label="「ロ」を横 1 行ずつ 1 バイトにしたもの。0x00、0xFE、0x82、0x82、0x82、0x82、0xFE、0x00"><rect class="dev-screen" x="34" y="24" width="208" height="208" rx="4"/><path class="dev-on" d="M34 50h182v26h-182zM34 76h26v26h-26zM190 76h26v26h-26zM34 102h26v26h-26zM190 102h26v26h-26zM34 128h26v26h-26zM190 128h26v26h-26zM34 154h26v26h-26zM190 154h26v26h-26zM34 180h182v26h-182z"/><path d="M60 24v208M34 50h208M86 24v208M34 76h208M112 24v208M34 102h208M138 24v208M34 128h208M164 24v208M34 154h208M190 24v208M34 180h208M216 24v208M34 206h208" stroke="#fff" stroke-opacity=".12" fill="none"/><text class="ax" x="47" y="16" text-anchor="middle">7</text><text class="ax" x="26" y="41" text-anchor="end">0</text><text class="ax" x="73" y="16" text-anchor="middle">6</text><text class="ax" x="26" y="67" text-anchor="end">1</text><text class="ax" x="99" y="16" text-anchor="middle">5</text><text class="ax" x="26" y="93" text-anchor="end">2</text><text class="ax" x="125" y="16" text-anchor="middle">4</text><text class="ax" x="26" y="119" text-anchor="end">3</text><text class="ax" x="151" y="16" text-anchor="middle">3</text><text class="ax" x="26" y="145" text-anchor="end">4</text><text class="ax" x="177" y="16" text-anchor="middle">2</text><text class="ax" x="26" y="171" text-anchor="end">5</text><text class="ax" x="203" y="16" text-anchor="middle">1</text><text class="ax" x="26" y="197" text-anchor="end">6</text><text class="ax" x="229" y="16" text-anchor="middle">0</text><text class="ax" x="26" y="223" text-anchor="end">7</text><text class="ax" x="0" y="16">bit→</text><g style="--at:1"><rect class="hl band-r" x="254" y="26" width="146" height="22" rx="5"/><rect class="hl on-dark band-r" x="34" y="24" width="208" height="26" rx="3"/></g><text class="ax" x="262" y="42">0</text><text class="li" x="278" y="42">00000000</text><text class="li" x="396" y="42" text-anchor="end">0x00</text><text class="ax" x="262" y="68">1</text><text class="li" x="278" y="68">11111110</text><text class="li" x="396" y="68" text-anchor="end">0xFE</text><text class="ax" x="262" y="94">2</text><text class="li" x="278" y="94">10000010</text><text class="li" x="396" y="94" text-anchor="end">0x82</text><text class="ax" x="262" y="120">3</text><text class="li" x="278" y="120">10000010</text><text class="li" x="396" y="120" text-anchor="end">0x82</text><text class="ax" x="262" y="146">4</text><text class="li" x="278" y="146">10000010</text><text class="li" x="396" y="146" text-anchor="end">0x82</text><text class="ax" x="262" y="172">5</text><text class="li" x="278" y="172">10000010</text><text class="li" x="396" y="172" text-anchor="end">0x82</text><text class="ax" x="262" y="198">6</text><text class="li" x="278" y="198">11111110</text><text class="li" x="396" y="198" text-anchor="end">0xFE</text><text class="ax" x="262" y="224">7</text><text class="li" x="278" y="224">00000000</text><text class="li" x="396" y="224" text-anchor="end">0x00</text></svg></div>
+            <figcaption>「ロ」の 8 行と 8 バイト。上から 2 行目は左の 7 個が光るので、11111110（0xFE）です。</figcaption>
+          </figure>
           </section>
 
           <section>
             <h2 id="parts">用意するもの</h2>
             <ul>
-              <li>Arduino Uno など。この記事のスケッチは、Arduino IDE 同梱の arduino-cli で Uno 向けにコンパイルできることを確かめています</li>
-              <li>MAX7219 を載せた 8×8 LED マトリクスのモジュール（VCC・GND のほか、DIN・CS・CLK の 3 本で制御します）</li>
-              <li>Arduino IDE のライブラリマネージャで入れる「LedControl」</li>
+              <li>Arduino Uno など</li>
+              <li>MAX7219 を載せた 8×8 の LED マトリクスのモジュール</li>
+              <li>つなぐ線を 5 本</li>
             </ul>
-            <p>配線はスケッチの <code>LedControl lc(12, 11, 10, 1)</code> に合わせて、DIN を 12 番、CLK を 11 番、CS を 10 番ピンにつなぎます。ほかのピンにつなぐときは、この数字を変えます。</p>
+            <h3>つなぎ方</h3>
+            <div class="g-scroll" tabindex="0" role="region" aria-label="表"><table><thead><tr><th>モジュールの端子</th><th>Arduino Uno</th></tr></thead><tbody>
+              <tr><td>VCC</td><td>5V</td></tr>
+              <tr><td>GND</td><td>GND</td></tr>
+              <tr><td>DIN</td><td>12</td></tr>
+              <tr><td>CS</td><td>10</td></tr>
+              <tr><td>CLK</td><td>11</td></tr>
+            </tbody></table></div>
+            <p class="g-note">他のピンにつなぐときは、スケッチの <code>LedControl lc(12, 11, 10, 1)</code> の数字を替えます。左から DIN・CLK・CS・つないだ台数の順です。</p>
           </section>
 
           <section>
             <h2 id="make">配列を作る</h2>
-            <ol>
-              <li><a href="/">Font to Binary Converter</a> を開き、「かんたん」モードのまま「1 変換したい文字」に <code>ハロー</code> と入力します</li>
-              <li>「2 見た目」のフォントで「Misaki Gothic (8x8)」を選びます（ドットサイズも 8 になります）</li>
-              <li>「3 出力フォーマット」で「Arduino / C言語」を選び、出力をコピーします</li>
+            <p><a href="/">ツールを開き</a>、「かんたん」モードのまま選びます。</p>
+            <ol class="g-steps">
+              <li>
+                <h3>「ハロー」と入れる</h3>
+                <p>「1 変換したい文字」に入れます。</p>
+              </li>
+              <li>
+                <h3>Misaki Gothic (8x8) を選ぶ</h3>
+                <p>「2 見た目」のフォントで選びます。ドットサイズも 8 に変わり、LED の数とそろいます。</p>
+              </li>
+              <li>
+                <h3>「Arduino / C言語」を選んでコピーする</h3>
+                <p>「3 出力フォーマット」で選び、「出力」の右上の「コピー」を押します。</p>
+              </li>
             </ol>
-            <pre><code>const uint8_t font_data[] PROGMEM = {
-  // char: "ハ" (8x8)
-  // ..#.#...
-  // ..#..#..
-  // ..#..#..
-  // .#...#..
-  // .#....#.
-  // .#....#.
-  // #.....#.
-  // ........
-  0x28, 0x24, 0x24, 0x44, 0x42, 0x42, 0x82, 0x00,
-  // char: "ロ" (8x8)
-  // ........
-  // #######.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #######.
-  // ........
-  0x00, 0xFE, 0x82, 0x82, 0x82, 0x82, 0xFE, 0x00,
-  // char: "ー" (8x8)
-  // ........
-  // ........
-  // #.......
-  // .######.
-  // ........
-  // ........
-  // ........
-  // ........
-  0x00, 0x00, 0x80, 0x7E, 0x00, 0x00, 0x00, 0x00
-};</code></pre>
+            <p>押す場所を写真で見たいときは「<a href="/guide/#steps">基本の使い方</a>」を開いてください。次のスケッチには同じ出力がもう入っています。</p>
           </section>
 
           <section>
-            <h2 id="show">1 文字ずつ表示する（setRow）</h2>
-            <p>LedControl の <code>setRow</code> で、1 行ずつ 8 回送ると 1 文字になります。次のスケッチは「ハ」「ロ」「ー」を 0.8 秒ずつ順に表示します。</p>
-            <pre><code>#include &lt;LedControl.h&gt;
+            <h2 id="show">1 文字ずつ表示する</h2>
+            <ol class="g-steps">
+              <li>
+                <h3>ライブラリを入れる</h3>
+                <p>Arduino IDE のライブラリマネージャで「LedControl」を入れます。</p>
+              </li>
+              <li>
+                <h3>下のスケッチを貼って書き込む</h3>
+                <p>自分の文字に替えるときは、<code>font_data</code> の配列をツールの出力で丸ごと置き換えます。</p>
+              </li>
+              <li>
+                <h3>LED を見る</h3>
+                <p>「ハ」「ロ」「ー」が 0.8 秒ずつ出れば成功です。文字の向きがおかしいときは、次の節で直します。</p>
+              </li>
+            </ol>
+            <div class="g-code">
+              <div class="g-code-bar"><span>スケッチの全体（1 文字ずつ）</span></div>
+              <pre tabindex="0"><code>#include &lt;LedControl.h&gt;
 
-// LedControl(DIN のピン, CLK のピン, CS のピン, つないだ MAX7219 の数)
+<span class="c">// LedControl(DIN のピン, CLK のピン, CS のピン, つないだ MAX7219 の数)</span>
 LedControl lc(12, 11, 10, 1);
 
-// ↓ Font to Binary Converter の出力をそのまま貼る
+<span class="c">// ↓ Font to Binary Converter の出力をそのまま貼る</span>
 const uint8_t font_data[] PROGMEM = {
-  // char: "ハ" (8x8)
-  // ..#.#...
-  // ..#..#..
-  // ..#..#..
-  // .#...#..
-  // .#....#.
-  // .#....#.
-  // #.....#.
-  // ........
+  <span class="c">// char: "ハ" (8x8)</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#..#..</span>
+  <span class="c">// ..#..#..</span>
+  <span class="c">// .#...#..</span>
+  <span class="c">// .#....#.</span>
+  <span class="c">// .#....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// ........</span>
   0x28, 0x24, 0x24, 0x44, 0x42, 0x42, 0x82, 0x00,
-  // char: "ロ" (8x8)
-  // ........
-  // #######.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #######.
-  // ........
+  <span class="c">// char: "ロ" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// #######.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #######.</span>
+  <span class="c">// ........</span>
   0x00, 0xFE, 0x82, 0x82, 0x82, 0x82, 0xFE, 0x00,
-  // char: "ー" (8x8)
-  // ........
-  // ........
-  // #.......
-  // .######.
-  // ........
-  // ........
-  // ........
-  // ........
+  <span class="c">// char: "ー" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// #.......</span>
+  <span class="c">// .######.</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
   0x00, 0x00, 0x80, 0x7E, 0x00, 0x00, 0x00, 0x00
 };
 
-const uint8_t CHAR_COUNT = sizeof(font_data) / 8;  // 8×8 は 1 文字 8 バイト
+const uint8_t CHAR_COUNT = sizeof(font_data) / 8;  <span class="c">// 8×8 は 1 文字 8 バイト</span>
 
 void setup() {
-  lc.shutdown(0, false);  // 省電力モードを解除する
-  lc.setIntensity(0, 4);  // 明るさ（0〜15）
+  lc.shutdown(0, false);  <span class="c">// 省電力モードを解除する</span>
+  lc.setIntensity(0, 4);  <span class="c">// 明るさ（0〜15）</span>
   lc.clearDisplay(0);
 }
 
 void loop() {
   for (uint8_t c = 0; c &lt; CHAR_COUNT; c++) {
     for (uint8_t row = 0; row &lt; 8; row++) {
-      // 1 バイト = 1 行ぶん。bit7 が 0 列目の LED
+      <span class="c">// 1 バイト = 1 行ぶん。bit7 が 0 列目の LED</span>
       lc.setRow(0, row, pgm_read_byte(&amp;font_data[c * 8 + row]));
     }
     delay(800);
   }
 }</code></pre>
+            </div>
             <ul>
-              <li><code>setRow(0, row, value)</code> は、<code>value</code> の <code>bit7</code> を 0 列目、<code>bit0</code> を 7 列目の LED に対応させます（LedControl.cpp の <code>setLed</code> が <code>B10000000 &gt;&gt; column</code> でビットを選んでいます）。「Arduino / C言語」の出力は左端のドットが <code>bit7</code> なので、そのまま渡せます。</li>
-              <li>配列は PROGMEM（フラッシュ）にあるので、<code>pgm_read_byte</code> で 1 バイトずつ読み出してから渡しています。</li>
+              <li><code>setRow</code> は、渡した 1 バイトを横 1 行として光らせます。8 回呼ぶと 1 文字です。</li>
+              <li>配列はフラッシュにあるので、<code>pgm_read_byte</code> で 1 バイトずつ取り出してから渡しています。</li>
+              <li>明るさは <code>setIntensity</code> の 2 つ目の数字で変えます。0 が一番暗く、15 が一番明るくなります。</li>
             </ul>
           </section>
 
           <section>
             <h2 id="orientation">向きが合わないとき</h2>
-            <p>モジュールによって、LED の並びと MAX7219 の配線の向きが違います。表示してみて文字の向きがおかしければ、次のように直します。</p>
-            <table>
-              <thead>
-                <tr><th>見え方</th><th>直し方</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>左右が逆</td><td>ツールを「詳細」モードにして、「ビット順」を「LSB first」にして出力し直す</td></tr>
-                <tr><td>上下が逆</td><td>スケッチの <code>setRow(0, row, …)</code> を <code>setRow(0, 7 - row, …)</code> にする</td></tr>
-                <tr><td>90 度回っている</td><td>「構造」を「ビットパック（列方向）」にして出力し、そのまま <code>setRow</code> に渡す（行と列が入れ替わる）。それでも左右か上下が逆なら、上の 2 つを組み合わせる</td></tr>
-              </tbody>
-            </table>
+            <p>モジュールによって、LED の並ぶ向きと MAX7219 の配線が違います。スケッチが正しくても、文字が裏返ったり横を向いたりします。見え方に合わせて直します。</p>
+            <dl class="g-fix">
+              <div><dt>左右が逆</dt><dd>ツールを「詳細」モードにし、「ビット順」を「LSB first」にして出力し直します。</dd></div>
+              <div><dt>上下が逆</dt><dd>スケッチの <code>setRow(0, row, …)</code> を <code>setRow(0, 7 - row, …)</code> に替えます。</dd></div>
+              <div><dt>90 度回っている</dt><dd>ツールを「詳細」モードにし、「構造」を「ビットパック（列方向）」にして出力し直します。行と列が入れ替わるので、スケッチはそのままです。まだ左右か上下が逆なら、上の 2 つも合わせて試します。</dd></div>
+            </dl>
+            <p>1 つも光らないときは、向きではなく配線です。モジュールには入口（DIN）と出口（DOUT）があり、Arduino をつなぐのは入口の側です。</p>
           </section>
 
           <section>
             <h2 id="scroll">文字を流す（スクロール）</h2>
-            <p>
-              8×8 では一度に 1 文字しか出せないので、長い言葉は横に流すと読みやすくなります。流すときは、<strong>1 バイトが縦 1 列</strong>になる列方向のデータが扱いやすくなります。列を 1 つずつずらして表示するだけで済むからです。
-            </p>
-            <ol>
-              <li>かんたんモードで「Arduino / C言語」を選んだあと、画面の右上で「詳細」に切り替えます</li>
-              <li>「構造」を「ビットパック（列方向）」にします（「ビット順」は MSB first のまま）</li>
+            <p>横に流すときは、縦 1 列を 1 バイトにした配列を使います。表示する列を 1 つずつずらすだけで済むからです。配列を作り直します。</p>
+            <ol class="g-steps">
+              <li>
+                <h3>「詳細」モードに切り替える</h3>
+                <p>「Arduino / C言語」を選んだ後に、画面の上の「詳細」を押します。文字とフォントはそのまま残ります。</p>
+              </li>
+              <li>
+                <h3>「構造」を「ビットパック（列方向）」にする</h3>
+                <p>「ビット順」は MSB first のままにします。</p>
+              </li>
+              <li>
+                <h3>出力をコピーして、下のスケッチで使う</h3>
+                <p>「ハロー」の出力は、もう入っています。</p>
+              </li>
             </ol>
-            <pre><code>const uint8_t font_data[] PROGMEM = {
-  // char: "ハ" (8x8)
-  // ..#.#...
-  // ..#..#..
-  // ..#..#..
-  // .#...#..
-  // .#....#.
-  // .#....#.
-  // #.....#.
-  // ........
-  0x02, 0x1C, 0xE0, 0x00, 0x80, 0x70, 0x0E, 0x00,
-  // char: "ロ" (8x8)
-  // ........
-  // #######.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #######.
-  // ........
-  0x7E, 0x42, 0x42, 0x42, 0x42, 0x42, 0x7E, 0x00,
-  // char: "ー" (8x8)
-  // ........
-  // ........
-  // #.......
-  // .######.
-  // ........
-  // ........
-  // ........
-  // ........
-  0x20, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x00
-};</code></pre>
-            <p>1 文字ぶんの 8 バイトは、左の列から順に並んでいます。各バイトの <code>bit7</code> が一番上の LED です。このデータを 1 列ずつずらしながら表示するスケッチです。</p>
-            <pre><code>#include &lt;LedControl.h&gt;
+            <figure class="g-fig">
+            <div class="g-stage"><svg class="pack" viewBox="0 0 402 238" role="img" aria-label="「ハ」を縦 1 列ずつ 1 バイトにしたもの。0x02、0x1C、0xE0、0x00、0x80、0x70、0x0E、0x00"><rect class="dev-screen" x="34" y="24" width="208" height="208" rx="4"/><path class="dev-on" d="M86 24h26v26h-26zM138 24h26v26h-26zM86 50h26v26h-26zM164 50h26v26h-26zM86 76h26v26h-26zM164 76h26v26h-26zM60 102h26v26h-26zM164 102h26v26h-26zM60 128h26v26h-26zM190 128h26v26h-26zM60 154h26v26h-26zM190 154h26v26h-26zM34 180h26v26h-26zM190 180h26v26h-26z"/><path d="M60 24v208M34 50h208M86 24v208M34 76h208M112 24v208M34 102h208M138 24v208M34 128h208M164 24v208M34 154h208M190 24v208M34 180h208M216 24v208M34 206h208" stroke="#fff" stroke-opacity=".12" fill="none"/><text class="ax" x="47" y="16" text-anchor="middle">0</text><text class="ax" x="26" y="41" text-anchor="end">7</text><text class="ax" x="73" y="16" text-anchor="middle">1</text><text class="ax" x="26" y="67" text-anchor="end">6</text><text class="ax" x="99" y="16" text-anchor="middle">2</text><text class="ax" x="26" y="93" text-anchor="end">5</text><text class="ax" x="125" y="16" text-anchor="middle">3</text><text class="ax" x="26" y="119" text-anchor="end">4</text><text class="ax" x="151" y="16" text-anchor="middle">4</text><text class="ax" x="26" y="145" text-anchor="end">3</text><text class="ax" x="177" y="16" text-anchor="middle">5</text><text class="ax" x="26" y="171" text-anchor="end">2</text><text class="ax" x="203" y="16" text-anchor="middle">6</text><text class="ax" x="26" y="197" text-anchor="end">1</text><text class="ax" x="229" y="16" text-anchor="middle">7</text><text class="ax" x="26" y="223" text-anchor="end">0</text><text class="ax" x="0" y="16">bit↓</text><g style="--at:1"><rect class="hl band-r" x="254" y="26" width="146" height="22" rx="5"/><rect class="hl on-dark band-c" x="34" y="24" width="26" height="208" rx="3"/></g><text class="ax" x="262" y="42">0</text><text class="li" x="278" y="42">00000010</text><text class="li" x="396" y="42" text-anchor="end">0x02</text><text class="ax" x="262" y="68">1</text><text class="li" x="278" y="68">00011100</text><text class="li" x="396" y="68" text-anchor="end">0x1C</text><text class="ax" x="262" y="94">2</text><text class="li" x="278" y="94">11100000</text><text class="li" x="396" y="94" text-anchor="end">0xE0</text><text class="ax" x="262" y="120">3</text><text class="li" x="278" y="120">00000000</text><text class="li" x="396" y="120" text-anchor="end">0x00</text><text class="ax" x="262" y="146">4</text><text class="li" x="278" y="146">10000000</text><text class="li" x="396" y="146" text-anchor="end">0x80</text><text class="ax" x="262" y="172">5</text><text class="li" x="278" y="172">01110000</text><text class="li" x="396" y="172" text-anchor="end">0x70</text><text class="ax" x="262" y="198">6</text><text class="li" x="278" y="198">00001110</text><text class="li" x="396" y="198" text-anchor="end">0x0E</text><text class="ax" x="262" y="224">7</text><text class="li" x="278" y="224">00000000</text><text class="li" x="396" y="224" text-anchor="end">0x00</text></svg></div>
+            <figcaption>「ハ」を縦に 1 列ずつ読んだもの。左の列から順に並び、上端の LED が一番上の桁です。</figcaption>
+          </figure>
+            <div class="g-code">
+              <div class="g-code-bar"><span>スケッチの全体（横に流す）</span></div>
+              <pre tabindex="0"><code>#include &lt;LedControl.h&gt;
 
 LedControl lc(12, 11, 10, 1);
 
-// ↓ 構造を「ビットパック（列方向）」、ビット順を MSB first にして出力したもの
+<span class="c">// ↓ 構造を「ビットパック（列方向）」、ビット順を MSB first にして出力したもの</span>
 const uint8_t font_data[] PROGMEM = {
-  // char: "ハ" (8x8)
-  // ..#.#...
-  // ..#..#..
-  // ..#..#..
-  // .#...#..
-  // .#....#.
-  // .#....#.
-  // #.....#.
-  // ........
+  <span class="c">// char: "ハ" (8x8)</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#..#..</span>
+  <span class="c">// ..#..#..</span>
+  <span class="c">// .#...#..</span>
+  <span class="c">// .#....#.</span>
+  <span class="c">// .#....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// ........</span>
   0x02, 0x1C, 0xE0, 0x00, 0x80, 0x70, 0x0E, 0x00,
-  // char: "ロ" (8x8)
-  // ........
-  // #######.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #.....#.
-  // #######.
-  // ........
+  <span class="c">// char: "ロ" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// #######.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #.....#.</span>
+  <span class="c">// #######.</span>
+  <span class="c">// ........</span>
   0x7E, 0x42, 0x42, 0x42, 0x42, 0x42, 0x7E, 0x00,
-  // char: "ー" (8x8)
-  // ........
-  // ........
-  // #.......
-  // .######.
-  // ........
-  // ........
-  // ........
-  // ........
+  <span class="c">// char: "ー" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// #.......</span>
+  <span class="c">// .######.</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
   0x20, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x00
 };
 
-const int16_t COLS = sizeof(font_data);  // 1 バイト = 1 列（bit7 が上端）
+const int16_t COLS = sizeof(font_data);  <span class="c">// 1 バイト = 1 列（bit7 が上端）</span>
 
 void setup() {
   lc.shutdown(0, false);
@@ -384,7 +375,7 @@ void setup() {
 }
 
 void loop() {
-  // offset 列目からの 8 列を表示し、1 列ずつずらす（右から入って左へ流れる）
+  <span class="c">// offset 列目からの 8 列を表示し、1 列ずつずらす（右から入って左へ流れる）</span>
   for (int16_t offset = -8; offset &lt; COLS; offset++) {
     for (uint8_t col = 0; col &lt; 8; col++) {
       int16_t i = offset + col;
@@ -394,58 +385,53 @@ void loop() {
     delay(80);
   }
 }</code></pre>
+            </div>
             <ul>
-              <li><code>setColumn(0, col, value)</code> は、<code>value</code> の <code>bit7</code> を 0 行目（一番上）に対応させます（LedControl.cpp の <code>setColumn</code> が <code>value &gt;&gt; (7 - row)</code> で 1 行ずつ取り出しています）。列方向・MSB first の出力は上端が <code>bit7</code> なので、1 バイトをそのまま 1 列として送れます。</li>
-              <li>美咲フォントは右端の 1 列が空いているので、文字を詰めて並べて流しても、文字と文字の間が空きます。</li>
-              <li><code>offset</code> を -8 から始めているのは、何も表示していない状態から、文字が右端から入ってくるようにするためです。</li>
-              <li><code>setColumn</code> は内部で LED を 1 個ずつ設定するので、<code>setRow</code> より MAX7219 へ送る回数が多くなります（1 列で 8 回）。流す速さは <code>delay</code> で調整します。</li>
+              <li><code>setColumn</code> は、渡した 1 バイトを縦 1 列として光らせます。</li>
+              <li><code>offset</code> を -8 から始めているので、何もない所へ右から文字が入ってきます。</li>
+              <li>流す速さは <code>delay(80)</code> で変えます。小さくすると速くなります。</li>
+              <li>美咲フォントは右端の 1 列が空いているので、詰めて並べても字と字がくっつきません。</li>
             </ul>
           </section>
 
           <section>
             <h2 id="chain">モジュールを複数つなぐとき</h2>
-            <p>
-              MAX7219 のモジュールは数珠つなぎにできます。<code>LedControl lc(12, 11, 10, 4)</code> のように最後の引数で台数（LedControl では最大 8 台）を指定し、<code>setRow</code> や <code>setColumn</code> の最初の引数で何台目か（0 から数える）を選びます。流す場合は、4 台なら 32 列ぶんを並べて、同じ考え方で 1 列ずつずらします。
-            </p>
-            <p>配列の並び方の詳しい説明は「<a href="/guide/output-format/">出力の読み方</a>」に、OLED に出す方法は「<a href="/guide/arduino-oled-misaki/">Arduino と OLED で日本語を表示する</a>」にまとめています。</p>
+            <p>MAX7219 のモジュールは、前の出口（DOUT）を次の入口（DIN）につないで、8 台まで増やせます。スケッチは次の 2 か所を直します。</p>
+            <ul>
+              <li><code>LedControl lc(12, 11, 10, 4)</code> のように、最後の数字をつないだ台数にします。</li>
+              <li><code>setRow</code> と <code>setColumn</code> の最初の数字で、何台目かを選びます。0 から数えます。</li>
+            </ul>
+            <p><code>setup</code> の <code>shutdown</code>・<code>setIntensity</code>・<code>clearDisplay</code> も、台数の分だけ呼びます。4 台つないで流すなら、32 列ぶんを並べて同じように 1 列ずつずらします。</p>
+          </section>
+
+          <section>
+            <h2 id="next">次に読む</h2>
+            <ul class="g-rows is-text">
+              <li><a href="/guide/arduino-oled-misaki/"><span><span class="t">OLED（SSD1306）に日本語を出す</span><span class="d">配線からスケッチまで。文字を大きくする方法と、うまく表示されないときの直し方も。</span></span></a></li>
+              <li><a href="/guide/output-format/"><span><span class="t">他の表示器やライブラリに合わせる</span><span class="d">drawBitmap・drawXBMP・MicroPython など、描き方ごとに選ぶ設定の表と、配列の読み方。</span></span></a></li>
+            </ul>
           </section>
         </article>
 
-        <!-- 右の列（幅 300px）。将来の広告枠はこの列か、本文の section の間に高さを決めて置く -->
-        <aside class="guide-aside">
-          <div class="guide-aside-sticky space-y-5">
-            <nav aria-labelledby="toc-title" class="rounded-lg border bg-card p-4">
-              <h2 id="toc-title" class="mb-2 font-bold">この記事の内容</h2>
-              <ol class="list-decimal space-y-1 pl-5"><li><a href="#idea">1 文字 = 8 バイトの考え方</a></li><li><a href="#parts">用意するもの</a></li><li><a href="#make">配列を作る</a></li><li><a href="#show">1 文字ずつ表示する（setRow）</a></li><li><a href="#orientation">向きが合わないとき</a></li><li><a href="#scroll">文字を流す（スクロール）</a></li><li><a href="#chain">モジュールを複数つなぐとき</a></li></ol>
-            </nav>
-            <div class="rounded-lg border bg-card p-4">
-              <h2 class="mb-2 font-bold">ほかのガイド</h2>
-              <ul class="list-disc space-y-1 pl-5"><li><a href="/guide/arduino-oled-misaki/">Arduino と OLED で日本語を表示する</a></li><li><a href="/guide/output-format/">出力の読み方</a></li></ul>
-            </div>
-            <div class="rounded-lg border bg-card p-4">
-              <p class="mb-3">文字を入力するだけで、C / Arduino / Python などの配列を作れます。インストールは要りません。</p>
-              <a href="/" class="inline-block rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground no-underline hover:opacity-90">Font to Binary Converter を開く</a>
-            </div>
-          </div>
+        <aside class="g-aside">
+          <nav class="g-toc" aria-labelledby="toc-title">
+            <p id="toc-title">このページの内容</p>
+            <ol><li><a href="#idea">1 文字が 8 バイトになる仕組み</a></li><li><a href="#parts">用意するもの</a></li><li><a href="#make">配列を作る</a></li><li><a href="#show">1 文字ずつ表示する</a></li><li><a href="#orientation">向きが合わないとき</a></li><li><a href="#scroll">文字を流す</a></li><li><a href="#chain">モジュールを複数つなぐとき</a></li></ol>
+          </nav>
         </aside>
       </div>
     </main>
 
-    <footer class="mt-10 border-t">
-      <div class="container mx-auto px-4 py-4 text-center text-xs text-muted-foreground">
-        Fonts:
-        <a class="underline hover:text-foreground" href="/fonts/OFL.txt">DotGothic16 (OFL-1.1)</a>,
-        <a class="underline hover:text-foreground" href="/fonts/MISAKI-LICENSE.txt">Misaki Gothic 2nd</a>
-        ·
-        <a class="underline hover:text-foreground" href="/third-party-licenses.txt">ライセンス</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://github.com/takushio2525/font-to-bin">GitHub</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/">作者: takushio2525</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
+    <footer class="g-foot">
+      <div class="g-wrap">
+        <a href="/fonts/OFL.txt">DotGothic16（OFL-1.1）</a>
+        <a href="/fonts/MISAKI-LICENSE.txt">美咲フォント</a>
+        <a href="/third-party-licenses.txt">ライセンス</a>
+        <a href="https://github.com/takushio2525/font-to-bin">GitHub</a>
+        <a href="https://takushio2525.com/">作者: takushio2525</a>
+        <a href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
+        <!-- 押すと consent.js が同意バナーをその場で開き直す -->
+        <a href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
       </div>
     </footer>
   </body>

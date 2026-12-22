@@ -10,27 +10,29 @@
     <!-- Cookie 同意と GA4 はツール本体（/index.html）と同じ順番で読む（ga-config.js が先で同期・consent.js は async。gtag.js は consent.js が差し込む） -->
     <script src="/ga-config.js"></script>
     <script async src="https://takushio2525.com/consent/consent.js" data-ga-id="G-30GVXMB0GH"></script>
+    <!-- コードの「コピー」ボタンを足すだけ。動かなくても本文はすべて読める -->
+    <script defer src="/guide-copy.js"></script>
     <meta name="google-adsense-account" content="ca-pub-3136871606832456" />
 
     <title>ドットフォントの配列の読み方：行方向・列方向のビットパックと MSB / LSB | Font to Binary Converter</title>
-    <meta name="description" content="ドットフォントの配列の並び方（0 と 1 の配列、行方向・列方向のビットパック、MSB first と LSB first）を実際の出力で説明。Adafruit_GFX・U8g2・MicroPython の framebuf・LedControl・SSD1306 に合わせる設定の対応表つき。" />
+    <meta name="description" content="ドットフォントの配列を、使うライブラリに合わせる設定の表。Adafruit_GFX・U8g2・LedControl・MicroPython の framebuf・SSD1306 ごとの「構造」と「ビット順」と、行方向・列方向、MSB first・LSB first の違いを図で見比べられます。" />
     <link rel="canonical" href="https://font-to-bin.takushio2525.com/guide/output-format/" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Font to Binary Converter" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content="ドットフォントの配列の読み方：行方向・列方向のビットパックと MSB / LSB" />
-    <meta property="og:description" content="ドットフォントの配列の並び方（0 と 1 の配列、行方向・列方向のビットパック、MSB first と LSB first）を実際の出力で説明。Adafruit_GFX・U8g2・MicroPython の framebuf・LedControl・SSD1306 に合わせる設定の対応表つき。" />
+    <meta property="og:description" content="ドットフォントの配列を、使うライブラリに合わせる設定の表。Adafruit_GFX・U8g2・LedControl・MicroPython の framebuf・SSD1306 ごとの「構造」と「ビット順」と、行方向・列方向、MSB first・LSB first の違いを図で見比べられます。" />
     <meta property="og:url" content="https://font-to-bin.takushio2525.com/guide/output-format/" />
     <meta property="og:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Font to Binary Converter の操作画面" />
     <meta property="article:published_time" content="2026-09-29" />
-    <meta property="article:modified_time" content="2026-09-29" />
+    <meta property="article:modified_time" content="2026-12-23" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ドットフォントの配列の読み方：行方向・列方向のビットパックと MSB / LSB" />
-    <meta name="twitter:description" content="ドットフォントの配列の並び方（0 と 1 の配列、行方向・列方向のビットパック、MSB first と LSB first）を実際の出力で説明。Adafruit_GFX・U8g2・MicroPython の framebuf・LedControl・SSD1306 に合わせる設定の対応表つき。" />
+    <meta name="twitter:description" content="ドットフォントの配列を、使うライブラリに合わせる設定の表。Adafruit_GFX・U8g2・LedControl・MicroPython の framebuf・SSD1306 ごとの「構造」と「ビット順」と、行方向・列方向、MSB first・LSB first の違いを図で見比べられます。" />
     <meta name="twitter:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,10 +46,10 @@
           {
             "@type": "TechArticle",
             "@id": "https://font-to-bin.takushio2525.com/guide/output-format/#article",
-            "headline": "ドットフォントの配列の読み方：行方向・列方向のビットパックと MSB / LSB",
-            "description": "ドットフォントの配列の並び方（0 と 1 の配列、行方向・列方向のビットパック、MSB first と LSB first）を実際の出力で説明。Adafruit_GFX・U8g2・MicroPython の framebuf・LedControl・SSD1306 に合わせる設定の対応表つき。",
+            "headline": "出力の読み方：ビットパックと MSB / LSB",
+            "description": "ドットフォントの配列を、使うライブラリに合わせる設定の表。Adafruit_GFX・U8g2・LedControl・MicroPython の framebuf・SSD1306 ごとの「構造」と「ビット順」と、行方向・列方向、MSB first・LSB first の違いを図で見比べられます。",
             "datePublished": "2026-09-29",
-            "dateModified": "2026-09-29",
+            "dateModified": "2026-12-23",
             "inLanguage": "ja",
             "author": {
               "@id": "https://takushio2525.com/#person"
@@ -95,6 +97,16 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "使い方",
+                "item": {
+                  "@type": "WebPage",
+                  "@id": "https://font-to-bin.takushio2525.com/guide/",
+                  "name": "使い方"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "出力の読み方",
                 "item": {
                   "@type": "WebPage",
@@ -124,55 +136,217 @@
     </script>
   </head>
   <body>
-    <header class="border-b bg-card/50">
-      <div class="container mx-auto flex h-14 items-center justify-between gap-3 px-4">
-        <a href="/" class="flex min-w-0 items-center gap-2 font-bold">
-          <img src="/favicon.svg" width="28" height="28" alt="" />
-          <span class="truncate">Font to Binary Converter</span>
-        </a>
-        <a href="/" class="shrink-0 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90">ツールを開く</a>
+    <header class="g-head">
+      <div class="g-wrap">
+        <a class="g-logo" href="/"><img src="/favicon.svg" width="26" height="26" alt="" /><span>Font to Binary Converter</span></a>
+        <a class="g-nav" href="/guide/">使い方</a>
+        <a class="g-btn" href="/">ツールを開く</a>
       </div>
     </header>
 
-    <main class="container mx-auto px-4 py-6">
-      <nav aria-label="パンくずリスト" class="mb-5 text-xs text-muted-foreground">
-        <ol class="flex flex-wrap items-center gap-1">
-          <li><a class="underline hover:text-foreground" href="/">Font to Binary Converter</a></li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page">出力の読み方</li>
-        </ol>
-      </nav>
-
+    <main class="g-wrap">
       <div class="guide-layout">
         <article class="guide-article">
-          <h1>ドットフォントの配列の読み方：行方向・列方向のビットパックと MSB / LSB</h1>
-          <p class="guide-meta">
-            公開: <time datetime="2026-09-29">2026/09/29</time>
-            
-            · 作者: <a href="https://takushio2525.com/">takushio2525</a>
-          </p>
-          <p class="guide-lead">
-            ドットフォントの配列は、同じ文字でも「どの向きにドットを詰めるか」「1 バイトのどちらの端から詰めるか」で数値がまったく変わります。表示に使うライブラリが期待する並びと違うと、文字が反転したり崩れたりします。ここでは美咲フォントの「A」（8×8）を例に、Font to Binary Converter の出力の読み方と、ライブラリごとに選ぶ設定をまとめます。
-          </p>
+          <nav class="g-crumb" aria-label="パンくずリスト">
+            <ol>
+              <li><a href="/">Font to Binary Converter</a></li>
+              <li aria-hidden="true">›</li>
+              <li><a href="/guide/">使い方</a></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page">出力の読み方</li>
+            </ol>
+          </nav>
+          <h1>出力の読み方：ビットパックと MSB / LSB</h1>
+          <p class="g-meta"><time datetime="2026-09-29">2026/09/29</time> 公開・<time datetime="2026-12-23">2026/12/23</time> 更新・作者 <a href="https://takushio2525.com/">takushio2525</a></p>
+          <p class="g-lead">同じ文字でも、ドットをどの向きに詰めるかで数値は変わります。使うライブラリの読み方と合っていないと、文字が反転したり崩れたりします。まず表で自分の描き方を探し、ツールの「構造」と「ビット順」をそれに合わせてください。</p>
 
-          <figure>
-            <svg viewBox="0 0 8 8" width="128" height="128" role="img" aria-label="「A」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg>
-            <figcaption>美咲フォントの「A」（8×8）。以下の例はすべてこの文字をツールで変換したものです</figcaption>
+          <section>
+            <h2 id="table">ライブラリごとの設定</h2>
+            <div class="g-scroll" tabindex="0" role="region" aria-label="表"><table><thead><tr><th>描き方</th><th>構造</th><th>ビット順</th></tr></thead><tbody>
+              <tr><td>Adafruit_GFX の <code>drawBitmap</code></td><td><span class="nw">行方向</span></td><td><span class="nw">MSB first</span></td></tr>
+              <tr><td>Adafruit_GFX の <code>drawXBitmap</code></td><td><span class="nw">行方向</span></td><td><span class="nw">LSB first</span></td></tr>
+              <tr><td>U8g2 の <code>drawXBMP</code></td><td><span class="nw">行方向</span></td><td><span class="nw">LSB first</span></td></tr>
+              <tr><td>U8g2 の <code>drawBitmap</code>（PROGMEM の配列は読めない）</td><td><span class="nw">行方向</span></td><td><span class="nw">MSB first</span></td></tr>
+              <tr><td>LedControl の <code>setRow</code></td><td><span class="nw">行方向・幅 8</span></td><td><span class="nw">MSB first</span></td></tr>
+              <tr><td>LedControl の <code>setColumn</code></td><td><span class="nw">列方向・高さ 8</span></td><td><span class="nw">MSB first</span></td></tr>
+              <tr><td>MicroPython の <code>MONO_HLSB</code></td><td><span class="nw">行方向</span></td><td><span class="nw">MSB first</span></td></tr>
+              <tr><td>MicroPython の <code>MONO_HMSB</code></td><td><span class="nw">行方向</span></td><td><span class="nw">LSB first</span></td></tr>
+              <tr><td>MicroPython の <code>MONO_VLSB</code></td><td><span class="nw">列方向・高さ 8</span></td><td><span class="nw">LSB first</span></td></tr>
+              <tr><td>SSD1306 の画面バッファに直接書く</td><td><span class="nw">列方向・高さ 8</span></td><td><span class="nw">LSB first</span></td></tr>
+            </tbody></table></div>
+            <p>「かんたん」モードの「Arduino / C言語」と「MicroPython / bytes」は、どちらも行方向・MSB first です。他の並びにするときは「詳細」モードで選びます。</p>
+            <details class="g-more">
+              <summary>どうやって確かめたか</summary>
+              <div>
+                <p>各ライブラリのソースで、ドットを取り出している所を読みました。このページの出力例を同じ読み方で並べ直し、元の絵に戻ることも見ています。</p>
+                <ul>
+                  <li>Adafruit_GFX.cpp … <code>drawBitmap</code> は <code>b &amp; 0x80</code>、<code>drawXBitmap</code> は <code>b &amp; 0x01</code></li>
+                  <li>u8g2_bitmap.c … <code>drawXBMP</code> は <code>mask = 1</code> から左へ、<code>drawBitmap</code> は <code>mask = 128</code> から右へ</li>
+                  <li>LedControl.cpp … <code>setRow</code> は <code>B10000000 &gt;&gt; column</code>、<code>setColumn</code> は <code>value &gt;&gt; (7-row)</code></li>
+                  <li>modframebuf.c … <code>MONO_HLSB</code> は <code>7 - (x &amp; 0x07)</code>、<code>MONO_HMSB</code> は <code>x &amp; 0x07</code>、<code>MONO_VLSB</code> は <code>y &amp; 0x07</code></li>
+                  <li>Adafruit_SSD1306.cpp … 画面バッファは <code>1 &lt;&lt; (y &amp; 7)</code></li>
+                </ul>
+              </div>
+            </details>
+          </section>
+
+          <section>
+            <h2 id="compare">4 つの並び方を見比べる</h2>
+            <p>美咲フォントの「A」を、4 通りに詰めたものです。色の帯が、1 バイトになる 8 ドットを順に指します。</p>
+            <div class="sw">
+              <div class="sw-ctl">
+                <fieldset><legend>構造（どの向きに 8 ドットを取るか）</legend><span class="sw-seg"><label><input type="radio" name="pack-dir" id="pack-row" checked />行方向</label><label><input type="radio" name="pack-dir" id="pack-col" />列方向</label></span></fieldset>
+                <fieldset><legend>ビット順（どちらの端から詰めるか）</legend><span class="sw-seg"><label><input type="radio" name="pack-bit" id="pack-msb" checked />MSB first</label><label><input type="radio" name="pack-bit" id="pack-lsb" />LSB first</label></span></fieldset>
+              </div>
+              <div class="sw-pane is-row-msb"><svg class="pack" viewBox="0 0 402 238" role="img" aria-label="「A」を横 1 行ずつ 1 バイトにしたもの。0x10、0x28、0x28、0x28、0x38、0x28、0x28、0x00"><rect class="dev-screen" x="34" y="24" width="208" height="208" rx="4"/><path class="dev-on" d="M112 24h26v26h-26zM86 50h26v26h-26zM138 50h26v26h-26zM86 76h26v26h-26zM138 76h26v26h-26zM86 102h26v26h-26zM138 102h26v26h-26zM86 128h78v26h-78zM86 154h26v26h-26zM138 154h26v26h-26zM86 180h26v26h-26zM138 180h26v26h-26z"/><path d="M60 24v208M34 50h208M86 24v208M34 76h208M112 24v208M34 102h208M138 24v208M34 128h208M164 24v208M34 154h208M190 24v208M34 180h208M216 24v208M34 206h208" stroke="#fff" stroke-opacity=".12" fill="none"/><text class="ax" x="47" y="16" text-anchor="middle">7</text><text class="ax" x="26" y="41" text-anchor="end">0</text><text class="ax" x="73" y="16" text-anchor="middle">6</text><text class="ax" x="26" y="67" text-anchor="end">1</text><text class="ax" x="99" y="16" text-anchor="middle">5</text><text class="ax" x="26" y="93" text-anchor="end">2</text><text class="ax" x="125" y="16" text-anchor="middle">4</text><text class="ax" x="26" y="119" text-anchor="end">3</text><text class="ax" x="151" y="16" text-anchor="middle">3</text><text class="ax" x="26" y="145" text-anchor="end">4</text><text class="ax" x="177" y="16" text-anchor="middle">2</text><text class="ax" x="26" y="171" text-anchor="end">5</text><text class="ax" x="203" y="16" text-anchor="middle">1</text><text class="ax" x="26" y="197" text-anchor="end">6</text><text class="ax" x="229" y="16" text-anchor="middle">0</text><text class="ax" x="26" y="223" text-anchor="end">7</text><text class="ax" x="0" y="16">bit→</text><g style="--at:1"><rect class="hl band-r" x="254" y="26" width="146" height="22" rx="5"/><rect class="hl on-dark band-r" x="34" y="24" width="208" height="26" rx="3"/></g><text class="ax" x="262" y="42">0</text><text class="li" x="278" y="42">00010000</text><text class="li" x="396" y="42" text-anchor="end">0x10</text><text class="ax" x="262" y="68">1</text><text class="li" x="278" y="68">00101000</text><text class="li" x="396" y="68" text-anchor="end">0x28</text><text class="ax" x="262" y="94">2</text><text class="li" x="278" y="94">00101000</text><text class="li" x="396" y="94" text-anchor="end">0x28</text><text class="ax" x="262" y="120">3</text><text class="li" x="278" y="120">00101000</text><text class="li" x="396" y="120" text-anchor="end">0x28</text><text class="ax" x="262" y="146">4</text><text class="li" x="278" y="146">00111000</text><text class="li" x="396" y="146" text-anchor="end">0x38</text><text class="ax" x="262" y="172">5</text><text class="li" x="278" y="172">00101000</text><text class="li" x="396" y="172" text-anchor="end">0x28</text><text class="ax" x="262" y="198">6</text><text class="li" x="278" y="198">00101000</text><text class="li" x="396" y="198" text-anchor="end">0x28</text><text class="ax" x="262" y="224">7</text><text class="li" x="278" y="224">00000000</text><text class="li" x="396" y="224" text-anchor="end">0x00</text></svg><p>横 1 行が 1 バイトです。左端のドットが一番上の桁（bit 7）に入るので、2 進で書くと絵と同じ並びに見えます。</p><p class="use">この並びで読むもの: <code>drawBitmap</code>（Adafruit_GFX）・<code>setRow</code>（LedControl）・<code>MONO_HLSB</code>（MicroPython）</p></div>
+              <div class="sw-pane is-row-lsb"><svg class="pack" viewBox="0 0 402 238" role="img" aria-label="「A」を横 1 行ずつ 1 バイトにしたもの。0x08、0x14、0x14、0x14、0x1C、0x14、0x14、0x00"><rect class="dev-screen" x="34" y="24" width="208" height="208" rx="4"/><path class="dev-on" d="M112 24h26v26h-26zM86 50h26v26h-26zM138 50h26v26h-26zM86 76h26v26h-26zM138 76h26v26h-26zM86 102h26v26h-26zM138 102h26v26h-26zM86 128h78v26h-78zM86 154h26v26h-26zM138 154h26v26h-26zM86 180h26v26h-26zM138 180h26v26h-26z"/><path d="M60 24v208M34 50h208M86 24v208M34 76h208M112 24v208M34 102h208M138 24v208M34 128h208M164 24v208M34 154h208M190 24v208M34 180h208M216 24v208M34 206h208" stroke="#fff" stroke-opacity=".12" fill="none"/><text class="ax" x="47" y="16" text-anchor="middle">0</text><text class="ax" x="26" y="41" text-anchor="end">0</text><text class="ax" x="73" y="16" text-anchor="middle">1</text><text class="ax" x="26" y="67" text-anchor="end">1</text><text class="ax" x="99" y="16" text-anchor="middle">2</text><text class="ax" x="26" y="93" text-anchor="end">2</text><text class="ax" x="125" y="16" text-anchor="middle">3</text><text class="ax" x="26" y="119" text-anchor="end">3</text><text class="ax" x="151" y="16" text-anchor="middle">4</text><text class="ax" x="26" y="145" text-anchor="end">4</text><text class="ax" x="177" y="16" text-anchor="middle">5</text><text class="ax" x="26" y="171" text-anchor="end">5</text><text class="ax" x="203" y="16" text-anchor="middle">6</text><text class="ax" x="26" y="197" text-anchor="end">6</text><text class="ax" x="229" y="16" text-anchor="middle">7</text><text class="ax" x="26" y="223" text-anchor="end">7</text><text class="ax" x="0" y="16">bit→</text><g style="--at:1"><rect class="hl band-r" x="254" y="26" width="146" height="22" rx="5"/><rect class="hl on-dark band-r" x="34" y="24" width="208" height="26" rx="3"/></g><text class="ax" x="262" y="42">0</text><text class="li" x="278" y="42">00001000</text><text class="li" x="396" y="42" text-anchor="end">0x08</text><text class="ax" x="262" y="68">1</text><text class="li" x="278" y="68">00010100</text><text class="li" x="396" y="68" text-anchor="end">0x14</text><text class="ax" x="262" y="94">2</text><text class="li" x="278" y="94">00010100</text><text class="li" x="396" y="94" text-anchor="end">0x14</text><text class="ax" x="262" y="120">3</text><text class="li" x="278" y="120">00010100</text><text class="li" x="396" y="120" text-anchor="end">0x14</text><text class="ax" x="262" y="146">4</text><text class="li" x="278" y="146">00011100</text><text class="li" x="396" y="146" text-anchor="end">0x1C</text><text class="ax" x="262" y="172">5</text><text class="li" x="278" y="172">00010100</text><text class="li" x="396" y="172" text-anchor="end">0x14</text><text class="ax" x="262" y="198">6</text><text class="li" x="278" y="198">00010100</text><text class="li" x="396" y="198" text-anchor="end">0x14</text><text class="ax" x="262" y="224">7</text><text class="li" x="278" y="224">00000000</text><text class="li" x="396" y="224" text-anchor="end">0x00</text></svg><p>横 1 行が 1 バイトです。左端のドットが一番下の桁（bit 0）に入るので、2 進で書くと絵の左右が逆に見えます。</p><p class="use">この並びで読むもの: <code>drawXBitmap</code>（Adafruit_GFX）・<code>drawXBMP</code>（U8g2）・<code>MONO_HMSB</code>（MicroPython）</p></div>
+              <div class="sw-pane is-col-msb"><svg class="pack" viewBox="0 0 402 238" role="img" aria-label="「A」を縦 1 列ずつ 1 バイトにしたもの。0x00、0x00、0x7E、0x88、0x7E、0x00、0x00、0x00"><rect class="dev-screen" x="34" y="24" width="208" height="208" rx="4"/><path class="dev-on" d="M112 24h26v26h-26zM86 50h26v26h-26zM138 50h26v26h-26zM86 76h26v26h-26zM138 76h26v26h-26zM86 102h26v26h-26zM138 102h26v26h-26zM86 128h78v26h-78zM86 154h26v26h-26zM138 154h26v26h-26zM86 180h26v26h-26zM138 180h26v26h-26z"/><path d="M60 24v208M34 50h208M86 24v208M34 76h208M112 24v208M34 102h208M138 24v208M34 128h208M164 24v208M34 154h208M190 24v208M34 180h208M216 24v208M34 206h208" stroke="#fff" stroke-opacity=".12" fill="none"/><text class="ax" x="47" y="16" text-anchor="middle">0</text><text class="ax" x="26" y="41" text-anchor="end">7</text><text class="ax" x="73" y="16" text-anchor="middle">1</text><text class="ax" x="26" y="67" text-anchor="end">6</text><text class="ax" x="99" y="16" text-anchor="middle">2</text><text class="ax" x="26" y="93" text-anchor="end">5</text><text class="ax" x="125" y="16" text-anchor="middle">3</text><text class="ax" x="26" y="119" text-anchor="end">4</text><text class="ax" x="151" y="16" text-anchor="middle">4</text><text class="ax" x="26" y="145" text-anchor="end">3</text><text class="ax" x="177" y="16" text-anchor="middle">5</text><text class="ax" x="26" y="171" text-anchor="end">2</text><text class="ax" x="203" y="16" text-anchor="middle">6</text><text class="ax" x="26" y="197" text-anchor="end">1</text><text class="ax" x="229" y="16" text-anchor="middle">7</text><text class="ax" x="26" y="223" text-anchor="end">0</text><text class="ax" x="0" y="16">bit↓</text><g style="--at:3"><rect class="hl band-r" x="254" y="26" width="146" height="22" rx="5"/><rect class="hl on-dark band-c" x="34" y="24" width="26" height="208" rx="3"/></g><text class="ax" x="262" y="42">0</text><text class="li" x="278" y="42">00000000</text><text class="li" x="396" y="42" text-anchor="end">0x00</text><text class="ax" x="262" y="68">1</text><text class="li" x="278" y="68">00000000</text><text class="li" x="396" y="68" text-anchor="end">0x00</text><text class="ax" x="262" y="94">2</text><text class="li" x="278" y="94">01111110</text><text class="li" x="396" y="94" text-anchor="end">0x7E</text><text class="ax" x="262" y="120">3</text><text class="li" x="278" y="120">10001000</text><text class="li" x="396" y="120" text-anchor="end">0x88</text><text class="ax" x="262" y="146">4</text><text class="li" x="278" y="146">01111110</text><text class="li" x="396" y="146" text-anchor="end">0x7E</text><text class="ax" x="262" y="172">5</text><text class="li" x="278" y="172">00000000</text><text class="li" x="396" y="172" text-anchor="end">0x00</text><text class="ax" x="262" y="198">6</text><text class="li" x="278" y="198">00000000</text><text class="li" x="396" y="198" text-anchor="end">0x00</text><text class="ax" x="262" y="224">7</text><text class="li" x="278" y="224">00000000</text><text class="li" x="396" y="224" text-anchor="end">0x00</text></svg><p>縦 1 列が 1 バイトです。左の列から順に並び、上端のドットが一番上の桁（bit 7）に入ります。</p><p class="use">この並びで読むもの: <code>setColumn</code>（LedControl）</p></div>
+              <div class="sw-pane is-col-lsb"><svg class="pack" viewBox="0 0 402 238" role="img" aria-label="「A」を縦 1 列ずつ 1 バイトにしたもの。0x00、0x00、0x7E、0x11、0x7E、0x00、0x00、0x00"><rect class="dev-screen" x="34" y="24" width="208" height="208" rx="4"/><path class="dev-on" d="M112 24h26v26h-26zM86 50h26v26h-26zM138 50h26v26h-26zM86 76h26v26h-26zM138 76h26v26h-26zM86 102h26v26h-26zM138 102h26v26h-26zM86 128h78v26h-78zM86 154h26v26h-26zM138 154h26v26h-26zM86 180h26v26h-26zM138 180h26v26h-26z"/><path d="M60 24v208M34 50h208M86 24v208M34 76h208M112 24v208M34 102h208M138 24v208M34 128h208M164 24v208M34 154h208M190 24v208M34 180h208M216 24v208M34 206h208" stroke="#fff" stroke-opacity=".12" fill="none"/><text class="ax" x="47" y="16" text-anchor="middle">0</text><text class="ax" x="26" y="41" text-anchor="end">0</text><text class="ax" x="73" y="16" text-anchor="middle">1</text><text class="ax" x="26" y="67" text-anchor="end">1</text><text class="ax" x="99" y="16" text-anchor="middle">2</text><text class="ax" x="26" y="93" text-anchor="end">2</text><text class="ax" x="125" y="16" text-anchor="middle">3</text><text class="ax" x="26" y="119" text-anchor="end">3</text><text class="ax" x="151" y="16" text-anchor="middle">4</text><text class="ax" x="26" y="145" text-anchor="end">4</text><text class="ax" x="177" y="16" text-anchor="middle">5</text><text class="ax" x="26" y="171" text-anchor="end">5</text><text class="ax" x="203" y="16" text-anchor="middle">6</text><text class="ax" x="26" y="197" text-anchor="end">6</text><text class="ax" x="229" y="16" text-anchor="middle">7</text><text class="ax" x="26" y="223" text-anchor="end">7</text><text class="ax" x="0" y="16">bit↓</text><g style="--at:3"><rect class="hl band-r" x="254" y="26" width="146" height="22" rx="5"/><rect class="hl on-dark band-c" x="34" y="24" width="26" height="208" rx="3"/></g><text class="ax" x="262" y="42">0</text><text class="li" x="278" y="42">00000000</text><text class="li" x="396" y="42" text-anchor="end">0x00</text><text class="ax" x="262" y="68">1</text><text class="li" x="278" y="68">00000000</text><text class="li" x="396" y="68" text-anchor="end">0x00</text><text class="ax" x="262" y="94">2</text><text class="li" x="278" y="94">01111110</text><text class="li" x="396" y="94" text-anchor="end">0x7E</text><text class="ax" x="262" y="120">3</text><text class="li" x="278" y="120">00010001</text><text class="li" x="396" y="120" text-anchor="end">0x11</text><text class="ax" x="262" y="146">4</text><text class="li" x="278" y="146">01111110</text><text class="li" x="396" y="146" text-anchor="end">0x7E</text><text class="ax" x="262" y="172">5</text><text class="li" x="278" y="172">00000000</text><text class="li" x="396" y="172" text-anchor="end">0x00</text><text class="ax" x="262" y="198">6</text><text class="li" x="278" y="198">00000000</text><text class="li" x="396" y="198" text-anchor="end">0x00</text><text class="ax" x="262" y="224">7</text><text class="li" x="278" y="224">00000000</text><text class="li" x="396" y="224" text-anchor="end">0x00</text></svg><p>縦 1 列が 1 バイトです。左の列から順に並び、上端のドットが一番下の桁（bit 0）に入ります。</p><p class="use">この並びで読むもの: SSD1306 の画面バッファ・<code>MONO_VLSB</code>（MicroPython）</p></div>
+            </div>
+          </section>
+
+          <section>
+            <h2 id="row">行方向のビットパック</h2>
+            <p>横 1 行の 8 ドットを 1 バイトに詰め、上の行から順に並べます。「詳細」モードの「構造」で「ビットパック（行方向）」を選んだときの出力です。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>行方向・MSB first・2 進</span></div>
+              <pre tabindex="0"><code>const uint8_t font_data[] = {
+  <span class="c">// char: "A" (8x8)</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..###...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ........</span>
+  0b00010000, 0b00101000, 0b00101000, 0b00101000, 0b00111000, 0b00101000, 0b00101000, 0b00000000
+};</code></pre>
+            </div>
+            <h3>MSB first と LSB first</h3>
+            <p>「ビット順」は、左端のドットをバイトのどちらの端に置くかの設定です。同じ行 <code>...#....</code> が、MSB first なら <code>0b00010000</code>（<code>0x10</code>）、LSB first なら <code>0b00001000</code>（<code>0x08</code>）になります。</p>
+            <h3>幅が 8 の倍数でないとき</h3>
+            <p>1 行に「幅 ÷ 8 の切り上げ」バイトを使い、余った桁は 0 で埋めます。12×12 なら 1 行が 2 バイトで、2 バイト目の下の 4 桁はいつも 0 です。</p>
+            <details class="g-more">
+              <summary>12×12 の出力の例</summary>
+              <div>
+                <div class="g-code">
+              <div class="g-code-bar"><span>DotGothic16 を 12×12 にした「A」</span></div>
+              <pre tabindex="0"><code>const uint8_t font_data[] = {
+  <span class="c">// char: "A" (12x12)</span>
+  <span class="c">// ............</span>
+  <span class="c">// .....##.....</span>
+  <span class="c">// .....##.....</span>
+  <span class="c">// .....##.....</span>
+  <span class="c">// .....##.....</span>
+  <span class="c">// ....####....</span>
+  <span class="c">// ....#..#....</span>
+  <span class="c">// ....#..#....</span>
+  <span class="c">// ....####....</span>
+  <span class="c">// ...##...#...</span>
+  <span class="c">// ...#....#...</span>
+  <span class="c">// ............</span>
+  0b00000000, 0b00000000, 0b00000110, 0b00000000, 0b00000110, 0b00000000, 0b00000110, 0b00000000, 0b00000110, 0b00000000, 0b00001111, 0b00000000, 0b00001001, 0b00000000, 0b00001001, 0b00000000,
+  0b00001111, 0b00000000, 0b00011000, 0b10000000, 0b00010000, 0b10000000, 0b00000000, 0b00000000
+};</code></pre>
+            </div>
+                <p>形が粗いのは、16×16 用のフォントを縮めたためです。美咲フォントなら 8、DotGothic16 なら 16 で使うときれいに出ます。</p>
+              </div>
+            </details>
+            <p class="g-note">1 文字のバイト数は「幅 ÷ 8 の切り上げ」× 高さです。8×8 で 8 バイト、12×12 で 24 バイト、16×16 で 32 バイトになります。</p>
+          </section>
+
+          <section>
+            <h2 id="col">列方向のビットパック</h2>
+            <p>縦 1 列の 8 ドットを 1 バイトに詰め、左の列から順に並べます。上端のドットが、MSB first なら一番上の桁、LSB first なら一番下の桁に入ります。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>列方向・LSB first・2 進</span></div>
+              <pre tabindex="0"><code>const uint8_t font_data[] = {
+  <span class="c">// char: "A" (8x8)</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..###...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ........</span>
+  0b00000000, 0b00000000, 0b01111110, 0b00010001, 0b01111110, 0b00000000, 0b00000000, 0b00000000
+};</code></pre>
+            </div>
+            <details class="g-more">
+              <summary>MSB first にした出力</summary>
+              <div>
+                <div class="g-code">
+              <div class="g-code-bar"><span>列方向・MSB first・2 進</span></div>
+              <pre tabindex="0"><code>const uint8_t font_data[] = {
+  <span class="c">// char: "A" (8x8)</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..###...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ..#.#...</span>
+  <span class="c">// ........</span>
+  0b00000000, 0b00000000, 0b01111110, 0b10001000, 0b01111110, 0b00000000, 0b00000000, 0b00000000
+};</code></pre>
+            </div>
+              </div>
+            </details>
+            <h3>高さが 8 を超えるとき</h3>
+            <p>1 列に「高さ ÷ 8 の切り上げ」バイトを使います。16×16 なら、1 列目の上 8 ドット、1 列目の下 8 ドット、2 列目の上… の順に 32 バイトが並びます。</p>
+            <figure class="g-fig">
+            <div class="g-stage"><svg viewBox="0 0 252 272" style="width:100%;max-width:320px" role="img" aria-label="16×16 の列方向では、1 列目の上 8 ドット、1 列目の下 8 ドット、2 列目の上、2 列目の下の順に並ぶ" class="pack"><rect class="dev-screen" x="14" y="24" width="224" height="224" rx="4"/><path class="dev-on" d="M98 24h14v14h-14zM98 38h14v14h-14zM42 52h168v14h-168zM42 66h168v14h-168zM98 80h14v14h-14zM182 80h14v14h-14zM98 94h98v14h-98zM70 108h126v14h-126zM56 122h56v14h-56zM154 122h56v14h-56zM42 136h28v14h-28zM98 136h14v14h-14zM140 136h28v14h-28zM196 136h28v14h-28zM28 150h28v14h-28zM98 150h14v14h-14zM140 150h14v14h-14zM210 150h14v14h-14zM28 164h14v14h-14zM98 164h56v14h-56zM210 164h14v14h-14zM28 178h14v14h-14zM98 178h42v14h-42zM210 178h14v14h-14zM28 192h14v14h-14zM84 192h42v14h-42zM196 192h28v14h-28zM28 206h98v14h-98zM182 206h28v14h-28zM42 220h42v14h-42zM112 220h14v14h-14zM140 220h56v14h-56zM140 234h42v14h-42z"/><path d="M28 24v224M14 38h224M42 24v224M14 52h224M56 24v224M14 66h224M70 24v224M14 80h224M84 24v224M14 94h224M98 24v224M14 108h224M112 24v224M14 122h224M126 24v224M14 136h224M140 24v224M14 150h224M154 24v224M14 164h224M168 24v224M14 178h224M182 24v224M14 192h224M196 24v224M14 206h224M210 24v224M14 220h224M224 24v224M14 234h224" stroke="#fff" stroke-opacity=".1" fill="none"/><path d="M14 136h224" stroke="#fff" stroke-opacity=".6" fill="none"/><rect class="hl on-dark" x="14" y="24" width="14" height="112" rx="2"/><rect class="hl on-dark" x="14" y="136" width="14" height="112" rx="2"/><text class="ax" x="21" y="17" text-anchor="middle">0</text><text class="ax" x="21" y="264" text-anchor="middle">1</text><rect class="hl on-dark" x="28" y="24" width="14" height="112" rx="2"/><rect class="hl on-dark" x="28" y="136" width="14" height="112" rx="2"/><text class="ax" x="35" y="17" text-anchor="middle">2</text><text class="ax" x="35" y="264" text-anchor="middle">3</text><rect class="hl on-dark" x="42" y="24" width="14" height="112" rx="2"/><rect class="hl on-dark" x="42" y="136" width="14" height="112" rx="2"/><text class="ax" x="49" y="17" text-anchor="middle">4</text><text class="ax" x="49" y="264" text-anchor="middle">5</text><rect class="hl on-dark" x="56" y="24" width="14" height="112" rx="2"/><rect class="hl on-dark" x="56" y="136" width="14" height="112" rx="2"/><text class="ax" x="63" y="17" text-anchor="middle">6</text><text class="ax" x="63" y="264" text-anchor="middle">7</text><text class="ax" x="76" y="17">…</text><text class="ax" x="76" y="264">…</text><text class="ax" x="238" y="17" text-anchor="end">30</text><text class="ax" x="238" y="264" text-anchor="end">31</text></svg></div>
+            <figcaption>16×16 の「あ」。数字は、配列の何番目のバイトかを 0 から数えたものです。</figcaption>
           </figure>
+            <details class="g-more">
+              <summary>16×16 の出力の例</summary>
+              <div>
+                <div class="g-code">
+              <div class="g-code-bar"><span>DotGothic16 の「あ」・列方向・LSB first</span></div>
+              <pre tabindex="0"><code>const uint8_t font_data[] = {
+  <span class="c">// char: "あ" (16x16)</span>
+  <span class="c">// ......#.........</span>
+  <span class="c">// ......#.........</span>
+  <span class="c">// ..############..</span>
+  <span class="c">// ..############..</span>
+  <span class="c">// ......#.....#...</span>
+  <span class="c">// ......#######...</span>
+  <span class="c">// ....#########...</span>
+  <span class="c">// ...####...####..</span>
+  <span class="c">// ..##..#..##..##.</span>
+  <span class="c">// .##...#..#....#.</span>
+  <span class="c">// .#....####....#.</span>
+  <span class="c">// .#....###.....#.</span>
+  <span class="c">// .#...###.....##.</span>
+  <span class="c">// .#######....##..</span>
+  <span class="c">// ..###..#.####...</span>
+  <span class="c">// .........###....</span>
+  0x00, 0x00, 0x00, 0x3E, 0x0C, 0x63, 0x8C, 0x61, 0xCC, 0x60, 0xCC, 0x30, 0xFF, 0x3F, 0x6C, 0x7C,
+  0x6C, 0x0C, 0x6C, 0xC7, 0xEC, 0xC1, 0xEC, 0xC0, 0xFC, 0x60, 0x8C, 0x31, 0x00, 0x1F, 0x00, 0x00
+};</code></pre>
+            </div>
+              </div>
+            </details>
+            <p class="g-note">1 文字のバイト数は、幅 ×「高さ ÷ 8 の切り上げ」です。</p>
+          </section>
 
           <section>
             <h2 id="matrix">0 と 1 の表（3 次元配列）</h2>
-            <p>かんたんモードの「C言語（見やすい2D）」は、ドットをそのまま 0 と 1 で並べます。<code>[文字][行][列]</code> の 3 次元配列で、1 が点灯するドットです。</p>
-            <pre><code>const uint8_t font_data[1][8][8] = {
-      // char: "A" (8x8)
-      // ...#....
-      // ..#.#...
-      // ..#.#...
-      // ..#.#...
-      // ..###...
-      // ..#.#...
-      // ..#.#...
-      // ........
+            <p>「かんたん」モードの「C言語（見やすい2D）」は、詰めずに 0 と 1 をそのまま並べます。<code>[文字][行][列]</code> の配列で、1 が光るドットです。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>C言語（見やすい2D）</span></div>
+              <pre tabindex="0"><code>const uint8_t font_data[1][8][8] = {
+      <span class="c">// char: "A" (8x8)</span>
+      <span class="c">// ...#....</span>
+      <span class="c">// ..#.#...</span>
+      <span class="c">// ..#.#...</span>
+      <span class="c">// ..#.#...</span>
+      <span class="c">// ..###...</span>
+      <span class="c">// ..#.#...</span>
+      <span class="c">// ..#.#...</span>
+      <span class="c">// ........</span>
     {
         {0, 0, 0, 1, 0, 0, 0, 0},
         {0, 0, 1, 0, 1, 0, 0, 0},
@@ -184,125 +358,22 @@
         {0, 0, 0, 0, 0, 0, 0, 0}
     }
 };</code></pre>
-            <p>
-              読みやすい反面、1 ドットに 1 バイト（<code>uint8_t</code>）を使うので、8×8 で 64 バイト、16×16 では 256 バイトになります。マイコンで使うときは、次のビットパックで 8 ドットを 1 バイトに詰めるのが普通です。
-            </p>
+            </div>
+            <p>読みやすい代わりに、1 ドットに 1 バイトを使います。8×8 で 64 バイト、16×16 では 256 バイトです。マイコンに載せるなら、8 ドットを 1 バイトに詰めた形を使います。</p>
           </section>
 
           <section>
-            <h2 id="row">行方向のビットパック</h2>
-            <p>横 1 行の 8 ドットを 1 バイトに詰めます。1 文字のデータは、上の行から順に並びます。詳細モードの「構造」で「ビットパック（行方向）」を選ぶと、この形になります。</p>
-            <pre><code>const uint8_t font_data[] = {
-  // char: "A" (8x8)
-  // ...#....
-  // ..#.#...
-  // ..#.#...
-  // ..#.#...
-  // ..###...
-  // ..#.#...
-  // ..#.#...
-  // ........
-  0b00010000, 0b00101000, 0b00101000, 0b00101000, 0b00111000, 0b00101000, 0b00101000, 0b00000000
-};</code></pre>
-            <h3>MSB first と LSB first</h3>
-            <p>
-              「ビット順」は、行の<strong>左端のドットを 1 バイトのどちらの端に置くか</strong>を決めます。MSB first は左端を最上位ビット（<code>bit7</code>）に、LSB first は左端を最下位ビット（<code>bit0</code>）に置きます。同じ行 <code>...#....</code> でも、MSB first なら <code>0b00010000</code>（<code>0x10</code>）、LSB first なら <code>0b00001000</code>（<code>0x08</code>）です。
-            </p>
-            <table><thead><tr><th>行</th><th>ドット</th><th>MSB first</th><th>LSB first</th></tr></thead><tbody><tr><td>0</td><td><code>...#....</code></td><td><code>0x10</code></td><td><code>0x08</code></td></tr><tr><td>1</td><td><code>..#.#...</code></td><td><code>0x28</code></td><td><code>0x14</code></td></tr><tr><td>2</td><td><code>..#.#...</code></td><td><code>0x28</code></td><td><code>0x14</code></td></tr><tr><td>3</td><td><code>..#.#...</code></td><td><code>0x28</code></td><td><code>0x14</code></td></tr><tr><td>4</td><td><code>..###...</code></td><td><code>0x38</code></td><td><code>0x1C</code></td></tr><tr><td>5</td><td><code>..#.#...</code></td><td><code>0x28</code></td><td><code>0x14</code></td></tr><tr><td>6</td><td><code>..#.#...</code></td><td><code>0x28</code></td><td><code>0x14</code></td></tr><tr><td>7</td><td><code>........</code></td><td><code>0x00</code></td><td><code>0x00</code></td></tr></tbody></table>
-            <h3>幅が 8 の倍数でないとき</h3>
-            <p>
-              1 行に「幅 ÷ 8 の切り上げ」バイトを使い、余ったビットは 0 で埋めます。次の 12×12 の例では 1 行が 2 バイトになり、MSB first なので各行の 2 バイト目の下位 4 ビットは常に 0 です（「A」の形が粗いのは、16×16 用に作られた DotGothic16 を 12 ドットに縮めたためです。フォントは推奨の大きさ、美咲フォントなら 8、DotGothic16 なら 16 で使うときれいに出ます）。
-            </p>
-            <pre><code>const uint8_t font_data[] = {
-  // char: "A" (12x12)
-  // ............
-  // .....##.....
-  // .....##.....
-  // .....##.....
-  // .....##.....
-  // ....####....
-  // ....#..#....
-  // ....#..#....
-  // ....####....
-  // ...##...#...
-  // ...#....#...
-  // ............
-  0b00000000, 0b00000000, 0b00000110, 0b00000000, 0b00000110, 0b00000000, 0b00000110, 0b00000000, 0b00000110, 0b00000000, 0b00001111, 0b00000000, 0b00001001, 0b00000000, 0b00001001, 0b00000000,
-  0b00001111, 0b00000000, 0b00011000, 0b10000000, 0b00010000, 0b10000000, 0b00000000, 0b00000000
-};</code></pre>
-            <p class="guide-note">1 文字のバイト数 = 「幅 ÷ 8 の切り上げ」× 高さ。8×8 なら 8 バイト、12×12 なら 24 バイト、16×16 なら 32 バイトです。</p>
-          </section>
-
-          <section>
-            <h2 id="col">列方向のビットパック</h2>
-            <p>
-              縦 1 列の 8 ドットを 1 バイトに詰めます。1 文字のデータは、左の列から順に並びます。ビット順は、MSB first なら<strong>上端</strong>のドットが <code>bit7</code>、LSB first なら上端が <code>bit0</code> です。次は LSB first の例です。
-            </p>
-            <pre><code>const uint8_t font_data[] = {
-  // char: "A" (8x8)
-  // ...#....
-  // ..#.#...
-  // ..#.#...
-  // ..#.#...
-  // ..###...
-  // ..#.#...
-  // ..#.#...
-  // ........
-  0b00000000, 0b00000000, 0b01111110, 0b00010001, 0b01111110, 0b00000000, 0b00000000, 0b00000000
-};</code></pre>
-            <p>
-              左端を 0 として列を数えると、列 2（「A」の左の縦線）は 1〜6 行目が点灯しているので、LSB first では <code>bit1</code>〜<code>bit6</code> が 1 の <code>0b01111110</code> になります。列 3（頂点と横棒がある列）は 0 行目と 4 行目が点灯していて、LSB first では <code>0b00010001</code>、MSB first にすると <code>0b10001000</code> です。
-            </p>
-            <pre><code>const uint8_t font_data[] = {
-  // char: "A" (8x8)
-  // ...#....
-  // ..#.#...
-  // ..#.#...
-  // ..#.#...
-  // ..###...
-  // ..#.#...
-  // ..#.#...
-  // ........
-  0b00000000, 0b00000000, 0b01111110, 0b10001000, 0b01111110, 0b00000000, 0b00000000, 0b00000000
-};</code></pre>
-            <h3>高さが 8 を超えるとき</h3>
-            <p>
-              1 列に「高さ ÷ 8 の切り上げ」バイトを使い、列ごとに「上の 8 ドット → 下の 8 ドット」の順で並びます。16×16 なら、0 列目の上・0 列目の下・1 列目の上… の順で 32 バイトです。
-            </p>
-            <pre><code>const uint8_t font_data[] = {
-  // char: "あ" (16x16)
-  // ......#.........
-  // ......#.........
-  // ..############..
-  // ..############..
-  // ......#.....#...
-  // ......#######...
-  // ....#########...
-  // ...####...####..
-  // ..##..#..##..##.
-  // .##...#..#....#.
-  // .#....####....#.
-  // .#....###.....#.
-  // .#...###.....##.
-  // .#######....##..
-  // ..###..#.####...
-  // .........###....
-  0x00, 0x00, 0x00, 0x3E, 0x0C, 0x63, 0x8C, 0x61, 0xCC, 0x60, 0xCC, 0x30, 0xFF, 0x3F, 0x6C, 0x7C,
-  0x6C, 0x0C, 0x6C, 0xC7, 0xEC, 0xC1, 0xEC, 0xC0, 0xFC, 0x60, 0x8C, 0x31, 0x00, 0x1F, 0x00, 0x00
-};</code></pre>
-            <p class="guide-note">1 文字のバイト数 = 幅 ×「高さ ÷ 8 の切り上げ」。</p>
-          </section>
-
-          <section>
-            <h2 id="ssd1306">SSD1306 の画面バッファとの関係</h2>
-            <p>
-              SSD1306 の表示メモリは、縦 8 ドットを 1 バイト（最下位ビットが上）にしたものが横に 128 バイト並んだ「ページ」を、128×64 なら 8 段重ねた形です。Adafruit_SSD1306 の画面バッファも同じ並びで、座標 (x, y) のドットは <code>buffer[x + (y / 8) * WIDTH]</code> の <code>bit (y &amp; 7)</code> に入ります（Adafruit_SSD1306.cpp の <code>drawPixel</code>）。
-            </p>
-            <p>
-              そのため、<strong>列方向・LSB first・高さ 8</strong> の出力は、1 ページぶんの並びとそのまま同じです。高さ 16 の出力は、上の 8 ドットと下の 8 ドットが列ごとに交互に並んでいるので、ページに書き込むときは次のように並べ替えます（Adafruit_SSD1306 の <code>getBuffer()</code> で画面バッファに直接書く例です）。
-            </p>
-            <pre><code>// 列方向・LSB の 16×16（1 列 2 バイト: 上の 8 ドット、下の 8 ドット）を、
-// 画面バッファ（縦 8 ドット × 横 128 列の「ページ」が 8 段）の page0 段目・x0 列目から書き込む
+            <h2 id="ssd1306">SSD1306 の画面バッファに直接書く</h2>
+            <p>普通は行方向の配列を <code>drawBitmap</code> で描けば足ります（「<a href="/guide/arduino-oled-misaki/">Arduino と OLED で日本語を表示する</a>」）。描く処理を軽くしたいときは、画面バッファに直接書く方法があります。</p>
+            <figure class="g-fig">
+            <div class="g-stage"><svg viewBox="0 0 460 190" style="width:100%;max-width:560px" role="img" aria-label="SSD1306 の画面は、縦 8 ドットずつの 8 段に分かれている。1 段は横 128 バイトで、1 バイトの一番下の桁が上のドットになる" class="pack"><rect class="dev-screen" x="40" y="24" width="288" height="144" rx="3"/><text class="ax" x="32" y="37" text-anchor="end">0</text><text class="ax" x="32" y="55" text-anchor="end">1</text><text class="ax" x="32" y="73" text-anchor="end">2</text><text class="ax" x="32" y="91" text-anchor="end">3</text><text class="ax" x="32" y="109" text-anchor="end">4</text><text class="ax" x="32" y="127" text-anchor="end">5</text><text class="ax" x="32" y="145" text-anchor="end">6</text><text class="ax" x="32" y="163" text-anchor="end">7</text><path d="M40 42h288M40 60h288M40 78h288M40 96h288M40 114h288M40 132h288M40 150h288" stroke="#fff" stroke-opacity=".28" fill="none"/><text class="ax" x="40" y="15">x = 0</text><text class="ax" x="328" y="15" text-anchor="end">127</text><text class="ax" x="4" y="15">段</text><rect class="hl on-dark" x="112" y="42" width="7" height="18" rx="1.5"/><path d="M119 42 L372 24M119 60 L372 168" stroke="var(--wg-fg-subtle)" fill="none"/><rect x="372" y="24" width="18" height="18" class="dev-screen"/><text class="ax" x="398" y="37">bit 0</text><rect x="372" y="42" width="18" height="18" class="dev-on"/><text class="ax" x="398" y="55">bit 1</text><rect x="372" y="60" width="18" height="18" class="dev-on"/><text class="ax" x="398" y="73">bit 2</text><rect x="372" y="78" width="18" height="18" class="dev-on"/><text class="ax" x="398" y="91">bit 3</text><rect x="372" y="96" width="18" height="18" class="dev-on"/><text class="ax" x="398" y="109">bit 4</text><rect x="372" y="114" width="18" height="18" class="dev-on"/><text class="ax" x="398" y="127">bit 5</text><rect x="372" y="132" width="18" height="18" class="dev-on"/><text class="ax" x="398" y="145">bit 6</text><rect x="372" y="150" width="18" height="18" class="dev-screen"/><text class="ax" x="398" y="163">bit 7</text><path d="M372 42h18M372 60h18M372 78h18M372 96h18M372 114h18M372 132h18M372 150h18" stroke="#888" stroke-opacity=".5" fill="none"/></svg></div>
+            <figcaption>128×64 の画面は、高さ 8 ドットの段が 8 つ重なった形です。1 バイトは縦 8 ドットで、一番下の桁（bit 0）が上に来ます。</figcaption>
+          </figure>
+            <p><strong>列方向・LSB first・高さ 8</strong> の出力は、1 段の並びとそのまま同じです。高さ 16 の出力は、上の 8 ドットと下の 8 ドットが列ごとに交互に入っているので、段に分けて書き込みます。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>16×16 の文字を画面バッファに書く関数</span></div>
+              <pre tabindex="0"><code><span class="c">// 列方向・LSB の 16×16（1 列 2 バイト: 上の 8 ドット、下の 8 ドット）を、</span>
+<span class="c">// 画面バッファ（縦 8 ドット × 横 128 列の「ページ」が 8 段）の page0 段目・x0 列目から書き込む</span>
 void putGlyph16(uint8_t x0, uint8_t page0, const uint8_t *glyph) {
   uint8_t *buf = display.getBuffer();
   for (uint8_t page = 0; page &lt; 2; page++) {
@@ -311,111 +382,79 @@ void putGlyph16(uint8_t x0, uint8_t page0, const uint8_t *glyph) {
     }
   }
 }</code></pre>
-            <p>ふつうは行方向のデータを <code>drawBitmap</code> で描けば並びを気にせずに済みます（「<a href="/guide/arduino-oled-misaki/">Arduino と OLED で日本語を表示する</a>」）。画面バッファに直接書くのは、描く処理を軽くしたいときなどです。</p>
+            </div>
+            <p>座標 (x, y) のドットは <code>buffer[x + (y / 8) * WIDTH]</code> の <code>bit (y &amp; 7)</code> に当たります。Adafruit_SSD1306 の <code>drawPixel</code> も同じ計算をしています。</p>
           </section>
 
           <section>
-            <h2 id="table">ライブラリごとの設定</h2>
-            <p>よく使う描画の関数・形式と、ツールで選ぶ設定の対応です。右の列は、各ライブラリのソースで読み方を確かめた箇所です。</p>
-            <table>
-              <thead>
-                <tr><th>描き方</th><th>構造</th><th>ビット順</th><th>ソースで確かめた箇所</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Adafruit_GFX の <code>drawBitmap</code></td><td>行方向</td><td>MSB first</td><td>Adafruit_GFX.cpp（<code>b &amp; 0x80</code>）</td></tr>
-                <tr><td>Adafruit_GFX の <code>drawXBitmap</code></td><td>行方向</td><td>LSB first</td><td>同（<code>b &amp; 0x01</code>）</td></tr>
-                <tr><td>U8g2 の <code>drawXBMP</code></td><td>行方向</td><td>LSB first</td><td>u8g2_bitmap.c（<code>mask = 1</code> から左へ）</td></tr>
-                <tr><td>U8g2 の <code>drawBitmap</code></td><td>行方向</td><td>MSB first</td><td>同（<code>mask = 128</code> から）。PROGMEM の配列は読めない</td></tr>
-                <tr><td>MicroPython framebuf の <code>MONO_HLSB</code></td><td>行方向</td><td>MSB first</td><td>modframebuf.c（<code>7 - (x &amp; 0x07)</code>）</td></tr>
-                <tr><td>MicroPython framebuf の <code>MONO_HMSB</code></td><td>行方向</td><td>LSB first</td><td>同（<code>x &amp; 0x07</code>）</td></tr>
-                <tr><td>MicroPython framebuf の <code>MONO_VLSB</code>（SSD1306 のドライバが画面に使う形式）</td><td>列方向・高さ 8</td><td>LSB first</td><td>同（<code>y &amp; 0x07</code>）</td></tr>
-                <tr><td>LedControl の <code>setRow</code></td><td>行方向・幅 8</td><td>MSB first</td><td>LedControl.cpp（<code>B10000000 &gt;&gt; column</code>）</td></tr>
-                <tr><td>LedControl の <code>setColumn</code></td><td>列方向・高さ 8</td><td>MSB first</td><td>同（<code>value &gt;&gt; (7-row)</code>）</td></tr>
-                <tr><td>SSD1306 の画面バッファに直接書く</td><td>列方向・高さ 8</td><td>LSB first</td><td>Adafruit_SSD1306.cpp（<code>1 &lt;&lt; (y &amp; 7)</code>）</td></tr>
-              </tbody>
-            </table>
-            <p>
-              この表のとおりに各ライブラリが配列を読んだとき、ツールのドット絵と同じ形に戻ることを、この記事の出力例で確かめています。なお、行方向の形式はどれも、幅が 8 の倍数でない行をバイトの区切りまで埋めて読むので、ツールの出力（余りを 0 で埋める）とそのまま合います。
-            </p>
-            <p>かんたんモードのプリセットは、それぞれ次の設定です。</p>
-            <ul>
-              <li><strong>Arduino / C言語</strong>・<strong>MicroPython / bytes</strong>: 行方向・MSB first・16 進</li>
-              <li><strong>C言語（見やすい2D）</strong>・<strong>Python リスト</strong>・<strong>JSON</strong>: 0 と 1 の 3 次元配列</li>
-              <li><strong>記号アート（# と .）</strong>: 数値ではなく、確かめる用のドット絵</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 id="micropython">MicroPython で使う例</h2>
-            <p>「MicroPython / bytes」を選ぶと、1 文字ぶんを 1 つのリストにした形で出力します。</p>
-            <pre><code>font_data = [
-    # char: "A" (8x8)
+            <h2 id="micropython">MicroPython で使う</h2>
+            <p>「MicroPython / bytes」を選ぶと、1 文字ぶんを 1 つのリストにして出力します。行方向・MSB first なので、<code>MONO_HLSB</code> の <code>FrameBuffer</code> にすれば <code>blit</code> で描けます。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>ツールの出力</span></div>
+              <pre tabindex="0"><code>font_data = [
+    <span class="c"># char: "A" (8x8)</span>
     [
         0x10, 0x28, 0x28, 0x28, 0x38, 0x28, 0x28, 0x00
     ]
 ]</code></pre>
-            <p>行方向・MSB first なので、1 文字ぶんを <code>bytearray</code> にして <code>MONO_HLSB</code> の <code>FrameBuffer</code> を作れば、SSD1306 のドライバ（micropython-lib の ssd1306）の <code>blit</code> で描けます。</p>
-            <pre><code>from machine import Pin, I2C
+            </div>
+            <div class="g-code">
+              <div class="g-code-bar"><span>ESP32 と SSD1306 の例</span></div>
+              <pre tabindex="0"><code>from machine import Pin, I2C
 import framebuf
 import ssd1306
 
-# ESP32 の例。SCL・SDA のピンはボードに合わせて変える
+<span class="c"># ESP32 の例。SCL・SDA のピンはボードに合わせて変える</span>
 i2c = I2C(0, scl=Pin(22), sda=Pin(21))
 oled = ssd1306.SSD1306_I2C(128, 64, i2c)
 
-# ここにツールの出力（font_data = [...]）を貼る
+<span class="c"># ここにツールの出力（font_data = [...]）を貼る</span>
 
 glyph = framebuf.FrameBuffer(bytearray(font_data[0]), 8, 8, framebuf.MONO_HLSB)
 oled.blit(glyph, 0, 0)
 oled.show()</code></pre>
+            </div>
           </section>
 
           <section>
-            <h2 id="other">そのほかの設定</h2>
-            <ul>
-              <li><strong>0/1 反転</strong>: 点灯と消灯を入れ替えます。白地に黒い文字で描きたいときや、0 のビットで点灯する表示器に使います。</li>
-              <li><strong>表記</strong>（10 進数・16 進数・2 進数）: 値は同じで、書き方だけが変わります。2 進の <code>0b…</code> は C++14 からの書き方で、Arduino（GCC）ではそのまま使えます。C では C23 から標準になり、それより前は GCC などの拡張です。</li>
-              <li><strong>文字コメントを挿入</strong>・<strong>ASCIIアートも含める</strong>: 各文字の前に <code>// char: "A" (8x8)</code> とドット絵のコメントを入れます。配列のどこが何の文字かを確かめるのに便利です。</li>
-              <li><strong>2次元配列 (行×列)</strong>: 1 文字目だけを <code>[行][列]</code> の配列で出します。1 文字だけのアイコンなどに使います。</li>
+            <h2 id="other">その他の設定</h2>
+            <div class="g-scroll" tabindex="0" role="region" aria-label="表"><table><thead><tr><th>設定</th><th>働き</th></tr></thead><tbody>
+              <tr><td><span class="nw">0/1 反転</span></td><td>点灯と消灯を入れ替えます。白地に黒い文字で描くときや、0 で光る表示器に使います</td></tr>
+              <tr><td>表記</td><td>10 進・16 進・2 進の書き方だけが変わり、値は同じです。2 進の <code>0b…</code> は Arduino でそのまま使えます。C の標準に入ったのは C23 で、それより前は GCC などの拡張です</td></tr>
+              <tr><td><span class="nw">文字コメントを挿入</span></td><td>配列のどこが何の文字かを、<code>// char: "A" (8x8)</code> の形で入れます</td></tr>
+              <tr><td><span class="nw">ASCIIアートも含める</span></td><td>コメントに、ドットの絵も入れます</td></tr>
+              <tr><td><span class="nw">2次元配列 (行×列)</span></td><td>1 文字目だけを <code>[行][列]</code> の配列で出します。アイコンを 1 つだけ使うときに向きます</td></tr>
+            </tbody></table></div>
+          </section>
+
+          <section>
+            <h2 id="next">次に読む</h2>
+            <ul class="g-rows is-text">
+              <li><a href="/guide/arduino-oled-misaki/"><span><span class="t">OLED（SSD1306）に日本語を出す</span><span class="d">配線からスケッチまで。文字を大きくする方法と、うまく表示されないときの直し方も。</span></span></a></li>
+              <li><a href="/guide/led-matrix-max7219/"><span><span class="t">8×8 の LED マトリクス（MAX7219）に文字を出す</span><span class="d">1 文字ずつ出す方法と、長い言葉を横に流す方法。</span></span></a></li>
             </ul>
           </section>
         </article>
 
-        <!-- 右の列（幅 300px）。将来の広告枠はこの列か、本文の section の間に高さを決めて置く -->
-        <aside class="guide-aside">
-          <div class="guide-aside-sticky space-y-5">
-            <nav aria-labelledby="toc-title" class="rounded-lg border bg-card p-4">
-              <h2 id="toc-title" class="mb-2 font-bold">この記事の内容</h2>
-              <ol class="list-decimal space-y-1 pl-5"><li><a href="#matrix">0 と 1 の表（3 次元配列）</a></li><li><a href="#row">行方向のビットパック</a></li><li><a href="#col">列方向のビットパック</a></li><li><a href="#ssd1306">SSD1306 の画面バッファとの関係</a></li><li><a href="#table">ライブラリごとの設定</a></li><li><a href="#micropython">MicroPython で使う例</a></li><li><a href="#other">そのほかの設定</a></li></ol>
-            </nav>
-            <div class="rounded-lg border bg-card p-4">
-              <h2 class="mb-2 font-bold">ほかのガイド</h2>
-              <ul class="list-disc space-y-1 pl-5"><li><a href="/guide/arduino-oled-misaki/">Arduino と OLED で日本語を表示する</a></li><li><a href="/guide/led-matrix-max7219/">8×8 LED マトリクスに文字を出す</a></li></ul>
-            </div>
-            <div class="rounded-lg border bg-card p-4">
-              <p class="mb-3">文字を入力するだけで、C / Arduino / Python などの配列を作れます。インストールは要りません。</p>
-              <a href="/" class="inline-block rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground no-underline hover:opacity-90">Font to Binary Converter を開く</a>
-            </div>
-          </div>
+        <aside class="g-aside">
+          <nav class="g-toc" aria-labelledby="toc-title">
+            <p id="toc-title">このページの内容</p>
+            <ol><li><a href="#table">ライブラリごとの設定</a></li><li><a href="#compare">4 つの並び方を見比べる</a></li><li><a href="#row">行方向のビットパック</a></li><li><a href="#col">列方向のビットパック</a></li><li><a href="#matrix">0 と 1 の表</a></li><li><a href="#ssd1306">SSD1306 の画面バッファに直接書く</a></li><li><a href="#micropython">MicroPython で使う</a></li><li><a href="#other">その他の設定</a></li></ol>
+          </nav>
         </aside>
       </div>
     </main>
 
-    <footer class="mt-10 border-t">
-      <div class="container mx-auto px-4 py-4 text-center text-xs text-muted-foreground">
-        Fonts:
-        <a class="underline hover:text-foreground" href="/fonts/OFL.txt">DotGothic16 (OFL-1.1)</a>,
-        <a class="underline hover:text-foreground" href="/fonts/MISAKI-LICENSE.txt">Misaki Gothic 2nd</a>
-        ·
-        <a class="underline hover:text-foreground" href="/third-party-licenses.txt">ライセンス</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://github.com/takushio2525/font-to-bin">GitHub</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/">作者: takushio2525</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
+    <footer class="g-foot">
+      <div class="g-wrap">
+        <a href="/fonts/OFL.txt">DotGothic16（OFL-1.1）</a>
+        <a href="/fonts/MISAKI-LICENSE.txt">美咲フォント</a>
+        <a href="/third-party-licenses.txt">ライセンス</a>
+        <a href="https://github.com/takushio2525/font-to-bin">GitHub</a>
+        <a href="https://takushio2525.com/">作者: takushio2525</a>
+        <a href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
+        <!-- 押すと consent.js が同意バナーをその場で開き直す -->
+        <a href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
       </div>
     </footer>
   </body>

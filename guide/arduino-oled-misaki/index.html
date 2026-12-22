@@ -10,27 +10,29 @@
     <!-- Cookie 同意と GA4 はツール本体（/index.html）と同じ順番で読む（ga-config.js が先で同期・consent.js は async。gtag.js は consent.js が差し込む） -->
     <script src="/ga-config.js"></script>
     <script async src="https://takushio2525.com/consent/consent.js" data-ga-id="G-30GVXMB0GH"></script>
+    <!-- コードの「コピー」ボタンを足すだけ。動かなくても本文はすべて読める -->
+    <script defer src="/guide-copy.js"></script>
     <meta name="google-adsense-account" content="ca-pub-3136871606832456" />
 
     <title>Arduino と OLED（SSD1306）で日本語を表示する：美咲フォント 8×8 を配列にして drawBitmap で描く | Font to Binary Converter</title>
-    <meta name="description" content="日本語フォントのライブラリを入れずに、表示したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。ツールの実際の出力と、Adafruit_GFX の drawBitmap・U8g2 の drawXBMP に合わせる設定を説明します。" />
+    <meta name="description" content="日本語フォントのライブラリを入れずに、出したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。配線、そのまま動くスケッチ、文字を大きくする方法、表示されないときの直し方、U8g2 での描き方まで。" />
     <link rel="canonical" href="https://font-to-bin.takushio2525.com/guide/arduino-oled-misaki/" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Font to Binary Converter" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content="Arduino と OLED（SSD1306）で日本語を表示する：美咲フォント 8×8 を配列にして drawBitmap で描く" />
-    <meta property="og:description" content="日本語フォントのライブラリを入れずに、表示したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。ツールの実際の出力と、Adafruit_GFX の drawBitmap・U8g2 の drawXBMP に合わせる設定を説明します。" />
+    <meta property="og:description" content="日本語フォントのライブラリを入れずに、出したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。配線、そのまま動くスケッチ、文字を大きくする方法、表示されないときの直し方、U8g2 での描き方まで。" />
     <meta property="og:url" content="https://font-to-bin.takushio2525.com/guide/arduino-oled-misaki/" />
     <meta property="og:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Font to Binary Converter の操作画面" />
     <meta property="article:published_time" content="2026-09-29" />
-    <meta property="article:modified_time" content="2026-09-29" />
+    <meta property="article:modified_time" content="2026-12-23" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Arduino と OLED（SSD1306）で日本語を表示する：美咲フォント 8×8 を配列にして drawBitmap で描く" />
-    <meta name="twitter:description" content="日本語フォントのライブラリを入れずに、表示したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。ツールの実際の出力と、Adafruit_GFX の drawBitmap・U8g2 の drawXBMP に合わせる設定を説明します。" />
+    <meta name="twitter:description" content="日本語フォントのライブラリを入れずに、出したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。配線、そのまま動くスケッチ、文字を大きくする方法、表示されないときの直し方、U8g2 での描き方まで。" />
     <meta name="twitter:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,10 +46,10 @@
           {
             "@type": "TechArticle",
             "@id": "https://font-to-bin.takushio2525.com/guide/arduino-oled-misaki/#article",
-            "headline": "Arduino と OLED（SSD1306）で日本語を表示する：美咲フォント 8×8 を配列にして drawBitmap で描く",
-            "description": "日本語フォントのライブラリを入れずに、表示したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。ツールの実際の出力と、Adafruit_GFX の drawBitmap・U8g2 の drawXBMP に合わせる設定を説明します。",
+            "headline": "Arduino と OLED（SSD1306）で日本語を表示する",
+            "description": "日本語フォントのライブラリを入れずに、出したい文字だけを美咲フォント 8×8 の配列にして Arduino の OLED（SSD1306）に出す手順。配線、そのまま動くスケッチ、文字を大きくする方法、表示されないときの直し方、U8g2 での描き方まで。",
             "datePublished": "2026-09-29",
-            "dateModified": "2026-09-29",
+            "dateModified": "2026-12-23",
             "inLanguage": "ja",
             "author": {
               "@id": "https://takushio2525.com/#person"
@@ -95,11 +97,21 @@
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Arduino と OLED で日本語を表示する",
+                "name": "使い方",
+                "item": {
+                  "@type": "WebPage",
+                  "@id": "https://font-to-bin.takushio2525.com/guide/",
+                  "name": "使い方"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "OLED に日本語を出す",
                 "item": {
                   "@type": "WebPage",
                   "@id": "https://font-to-bin.takushio2525.com/guide/arduino-oled-misaki/",
-                  "name": "Arduino と OLED で日本語を表示する"
+                  "name": "OLED に日本語を出す"
                 }
               }
             ]
@@ -124,245 +136,236 @@
     </script>
   </head>
   <body>
-    <header class="border-b bg-card/50">
-      <div class="container mx-auto flex h-14 items-center justify-between gap-3 px-4">
-        <a href="/" class="flex min-w-0 items-center gap-2 font-bold">
-          <img src="/favicon.svg" width="28" height="28" alt="" />
-          <span class="truncate">Font to Binary Converter</span>
-        </a>
-        <a href="/" class="shrink-0 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90">ツールを開く</a>
+    <header class="g-head">
+      <div class="g-wrap">
+        <a class="g-logo" href="/"><img src="/favicon.svg" width="26" height="26" alt="" /><span>Font to Binary Converter</span></a>
+        <a class="g-nav" href="/guide/">使い方</a>
+        <a class="g-btn" href="/">ツールを開く</a>
       </div>
     </header>
 
-    <main class="container mx-auto px-4 py-6">
-      <nav aria-label="パンくずリスト" class="mb-5 text-xs text-muted-foreground">
-        <ol class="flex flex-wrap items-center gap-1">
-          <li><a class="underline hover:text-foreground" href="/">Font to Binary Converter</a></li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page">Arduino と OLED で日本語を表示する</li>
-        </ol>
-      </nav>
-
+    <main class="g-wrap">
       <div class="guide-layout">
         <article class="guide-article">
-          <h1>Arduino と OLED（SSD1306）で日本語を表示する：美咲フォント 8×8 を配列にして drawBitmap で描く</h1>
-          <p class="guide-meta">
-            公開: <time datetime="2026-09-29">2026/09/29</time>
-            
-            · 作者: <a href="https://takushio2525.com/">takushio2525</a>
-          </p>
-          <p class="guide-lead">
-            メニューの項目や「こんにちは」のような決まった言葉だけを OLED に出したいなら、日本語フォントを丸ごと入れなくても、使う文字のドットだけを配列で持てば足ります。美咲フォントなら 1 文字 8 バイトなので、5 文字でも 40 バイトです。この記事では、Font to Binary Converter でその配列を作り、Arduino Uno と SSD1306 の OLED に表示するまでを説明します。
-          </p>
+          <nav class="g-crumb" aria-label="パンくずリスト">
+            <ol>
+              <li><a href="/">Font to Binary Converter</a></li>
+              <li aria-hidden="true">›</li>
+              <li><a href="/guide/">使い方</a></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page">OLED に日本語を出す</li>
+            </ol>
+          </nav>
+          <h1>Arduino と OLED（SSD1306）で日本語を表示する</h1>
+          <p class="g-meta"><time datetime="2026-09-29">2026/09/29</time> 公開・<time datetime="2026-12-23">2026/12/23</time> 更新・作者 <a href="https://takushio2525.com/">takushio2525</a></p>
+          <p class="g-lead">使う文字だけをドットの配列にしてスケッチに貼れば、日本語フォントのライブラリを入れなくても OLED に日本語が出ます。美咲フォントなら 1 文字 8 バイトで、「こんにちは」の 5 文字でも 40 バイトです。</p>
 
-          <div class="glyph-figs"><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「こ」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>こ</span></span><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「ん」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="3" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>ん</span></span><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「に」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>に</span></span><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「ち」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>ち</span></span><span class="glyph-fig"><svg viewBox="0 0 8 8" width="96" height="96" role="img" aria-label="「は」の 8×8 ドット" shape-rendering="crispEdges"><rect width="8" height="8" fill="#0b1221"/><g fill="#ffdd55"><rect x="0" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></g><path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.06" fill="none"/></svg><span>は</span></span></div>
+          <figure class="g-fig">
+            <div class="g-stage"><svg class="oled" viewBox="-13 -17 154 98" role="img" aria-label="OLED の左上に「こんにちは」と表示された画面"><rect class="dev-board" x="-13" y="-17" width="154" height="98" rx="4"/><circle class="dev-hole" cx="-7" cy="-11" r="2.6"/><circle class="dev-hole" cx="-7" cy="75" r="2.6"/><circle class="dev-hole" cx="135" cy="-11" r="2.6"/><circle class="dev-hole" cx="135" cy="75" r="2.6"/><rect class="dev-screen" x="-3" y="-3" width="134" height="70" rx="2"/><path class="dev-on" d="M1 1h5v1h-5zM1 4h1v1h-1zM0 5h1v1h-1zM1 6h6v1h-6zM11 0h1v1h-1zM11 1h1v1h-1zM10 2h1v1h-1zM10 3h2v1h-2zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM16 0h1v1h-1zM16 1h1v1h-1zM19 1h3v1h-3zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM16 6h1v1h-1zM19 6h4v1h-4zM26 0h1v1h-1zM24 1h7v1h-7zM26 2h1v1h-1zM25 3h1v1h-1zM27 3h3v1h-3zM25 4h2v1h-2zM30 4h1v1h-1zM29 5h1v1h-1zM26 6h3v1h-3zM32 0h1v1h-1zM36 0h1v1h-1zM32 1h1v1h-1zM34 1h5v1h-5zM32 2h1v1h-1zM36 2h1v1h-1zM32 3h1v1h-1zM36 3h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM32 5h2v1h-2zM36 5h2v1h-2zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1z"/></svg></div>
+            <figcaption>このページのスケッチで出る画面です。128×64 ドットの左上に、8×8 ドットの文字が 5 つ並びます。</figcaption>
+          </figure>
 
           <section>
             <h2 id="fit">この方法が向いている場面</h2>
-            <ul>
-              <li><strong>向いている</strong>: 表示する文字が前もって決まっているとき（メニュー、状態の表示、あいさつ、単位など）。使う文字の分のデータだけで済むので、フラッシュの小さいマイコンでも収まります。</li>
-              <li><strong>向いていない</strong>: 受け取った文章をそのまま表示するなど、どの文字が来るか分からないとき。この場合は、フォント全体を持つ表示ライブラリを使うほうが確実です。</li>
-            </ul>
+            <p>メニューの項目や状態の表示、あいさつのように、<strong>出す文字が前もって決まっているとき</strong>に向いています。使う文字の分のデータだけで済むので、フラッシュの小さいマイコンにも収まります。</p>
+            <p>受け取った文章をそのまま表示するときは、どの文字が来るか分からないので向きません。フォント全体を持つ表示ライブラリを使うほうが確実です。</p>
           </section>
 
           <section>
             <h2 id="parts">用意するもの</h2>
             <ul>
-              <li>Arduino Uno（ATmega328P）など。この記事のスケッチは、Arduino IDE 同梱の arduino-cli で Uno 向けにコンパイルできることを確かめています</li>
-              <li>SSD1306 を使った 128×64 ドットの OLED モジュール（I2C 接続）。Uno では SDA を A4、SCL を A5 につなぎます</li>
-              <li>Arduino IDE のライブラリマネージャで入れる「Adafruit SSD1306」と「Adafruit GFX Library」（依存する Adafruit BusIO も一緒に入れます）</li>
+              <li>Arduino Uno（ATmega328P）など</li>
+              <li>SSD1306 を使った 128×64 ドットの OLED モジュール（I2C 接続）</li>
+              <li>つなぐ線を 4 本</li>
             </ul>
+            <h3>つなぎ方（Arduino Uno）</h3>
+            <div class="g-scroll" tabindex="0" role="region" aria-label="表"><table><thead><tr><th>OLED の端子</th><th>Arduino Uno</th></tr></thead><tbody>
+              <tr><td>GND</td><td>GND</td></tr>
+              <tr><td>VCC（VDD と書いてあるものもあります）</td><td>モジュールの説明にある電圧のピン（3.3V か 5V）</td></tr>
+              <tr><td>SCL</td><td>A5</td></tr>
+              <tr><td>SDA</td><td>A4</td></tr>
+            </tbody></table></div>
+            <p class="g-note">端子の並ぶ順番はモジュールによって違います。基板に書かれた文字を見てつなぎます。</p>
           </section>
 
           <section>
             <h2 id="make">配列を作る</h2>
-            <ol>
-              <li><a href="/">Font to Binary Converter</a> を開き、「かんたん」モードのまま使います</li>
-              <li>「1 変換したい文字」に <code>こんにちは</code> と入力します</li>
-              <li>「2 見た目」のフォントで「Misaki Gothic (8x8)」を選びます（ドットサイズも 8 になります）</li>
-              <li>「3 出力フォーマット」で「Arduino / C言語」を選び、出力の「コピー」を押します</li>
+            <p><a href="/">ツールを開き</a>、「かんたん」モードのまま上から順に選びます。</p>
+            <ol class="g-steps">
+              <li>
+                <h3>「こんにちは」と入れる</h3>
+                <p>「1 変換したい文字」に入れます。</p>
+                <img src="/guide-img/text.webp" width="838" height="332" alt="「1 変換したい文字」の欄に「こんにちは」と入れた画面" loading="lazy" decoding="async" />
+              </li>
+              <li>
+                <h3>Misaki Gothic (8x8) を選ぶ</h3>
+                <p>「2 見た目」のフォントで選びます。ドットサイズも 8 に変わります。</p>
+                <img src="/guide-img/font.webp" width="838" height="532" alt="「2 見た目」のフォントで Misaki Gothic (8x8) を選んだ画面" loading="lazy" decoding="async" />
+              </li>
+              <li>
+                <h3>「Arduino / C言語」を選ぶ</h3>
+                <p>「3 出力フォーマット」で選びます。</p>
+                <img src="/guide-img/format.webp" width="838" height="566" alt="「3 出力フォーマット」で「Arduino / C言語」を選んだ画面" loading="lazy" decoding="async" />
+              </li>
+              <li>
+                <h3>コピーする</h3>
+                <p>「出力」の右上の「コピー」を押します。次のスケッチには同じ出力がもう入っているので、まず動かしてみるだけなら貼り替えなくて済みます。</p>
+                <img src="/guide-img/copy.webp" width="1186" height="480" alt="「出力」の欄の右上にある「コピー」のボタン" loading="lazy" decoding="async" />
+              </li>
             </ol>
-            <p>出力は次のようになります（ツールで実際に出したものです）。</p>
-            <pre><code>const uint8_t font_data[] PROGMEM = {
-  // char: "こ" (8x8)
-  // ........
-  // .#####..
-  // ........
-  // ........
-  // .#......
-  // #.......
-  // .######.
-  // ........
-  0x00, 0x7C, 0x00, 0x00, 0x40, 0x80, 0x7E, 0x00,
-  // char: "ん" (8x8)
-  // ...#....
-  // ...#....
-  // ..#.....
-  // ..##....
-  // .#..#.#.
-  // .#..#.#.
-  // #....#..
-  // ........
-  0x10, 0x10, 0x20, 0x30, 0x4A, 0x4A, 0x84, 0x00,
-  // char: "に" (8x8)
-  // #.......
-  // #..###..
-  // #.......
-  // #.......
-  // #..#....
-  // #.#.....
-  // #..####.
-  // ........
-  0x80, 0x9C, 0x80, 0x80, 0x90, 0xA0, 0x9E, 0x00,
-  // char: "ち" (8x8)
-  // ..#.....
-  // #######.
-  // ..#.....
-  // .#.###..
-  // .##...#.
-  // .....#..
-  // ..###...
-  // ........
-  0x20, 0xFE, 0x20, 0x5C, 0x62, 0x04, 0x38, 0x00,
-  // char: "は" (8x8)
-  // #...#...
-  // #.#####.
-  // #...#...
-  // #...#...
-  // #.###...
-  // ##..##..
-  // #.###.#.
-  // ........
-  0x88, 0xBE, 0x88, 0x88, 0xB8, 0xCC, 0xBA, 0x00
-};</code></pre>
-            <p>
-              1 文字ぶんは、コメントのドット絵（<code>#</code> が点灯）と 8 個の数値です。数値 1 つが横 1 行の 8 ドットで、左端のドットが最上位ビット（<code>0x80</code>）に入っています。たとえば「こ」の 2 行目 <code>.#####..</code> は 2 進で <code>01111100</code>、16 進で <code>0x7C</code> です。<code>PROGMEM</code> が付いているので、配列は SRAM ではなくフラッシュメモリに置かれます。
-            </p>
+            <h3>出力の読み方</h3>
+            <p>1 文字ぶんは、ドットの絵を描いたコメントと、8 個の数値です。数値 1 つが横 1 行の 8 ドットに当たります。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>「こ」の分</span></div>
+              <pre tabindex="0"><code>  <span class="c">// char: "こ" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// .#####..</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// .#......</span>
+  <span class="c">// #.......</span>
+  <span class="c">// .######.</span>
+  <span class="c">// ........</span>
+  0x00, 0x7C, 0x00, 0x00, 0x40, 0x80, 0x7E, 0x00,</code></pre>
+            </div>
+            <p>たとえば上から 2 行目の <code>.#####..</code> は、2 進で <code>01111100</code>、16 進で <code>0x7C</code> です。最後の数値まで、上の行から順に並んでいます。</p>
           </section>
 
           <section>
-            <h2 id="sketch">スケッチ</h2>
-            <p>出力を貼り付けたスケッチの全体です。画面の左上から 5 文字を横に並べて描きます。</p>
-            <pre><code>#include &lt;Wire.h&gt;
+            <h2 id="sketch">スケッチを書き込む</h2>
+            <ol class="g-steps">
+              <li>
+                <h3>ライブラリを入れる</h3>
+                <p>Arduino IDE のライブラリマネージャで「Adafruit SSD1306」を入れます。「Adafruit GFX Library」と「Adafruit BusIO」も要るので、一緒に入れるか聞かれたら全部入れます。</p>
+              </li>
+              <li>
+                <h3>下のスケッチを貼って書き込む</h3>
+                <p>自分の文字に替えるときは、<code>font_data</code> の配列をツールの出力で丸ごと置き換えます。</p>
+              </li>
+              <li>
+                <h3>画面の左上を見る</h3>
+                <p>「こんにちは」と出れば成功です。何も出ないときは「<a href="#trouble">うまく表示されないとき</a>」を上から試してください。</p>
+              </li>
+            </ol>
+            <div class="g-code">
+              <div class="g-code-bar"><span>スケッチの全体</span></div>
+              <pre tabindex="0"><code>#include &lt;Wire.h&gt;
 #include &lt;Adafruit_GFX.h&gt;
 #include &lt;Adafruit_SSD1306.h&gt;
 
-// 128×64 ドット・I2C 接続の OLED。リセットピンは使わない（-1）
+<span class="c">// 128×64 ドット・I2C 接続の OLED。リセットピンは使わない（-1）</span>
 Adafruit_SSD1306 display(128, 64, &amp;Wire, -1);
 
-// ↓ Font to Binary Converter の出力をそのまま貼る
+<span class="c">// ↓ Font to Binary Converter の出力をそのまま貼る</span>
 const uint8_t font_data[] PROGMEM = {
-  // char: "こ" (8x8)
-  // ........
-  // .#####..
-  // ........
-  // ........
-  // .#......
-  // #.......
-  // .######.
-  // ........
+  <span class="c">// char: "こ" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// .#####..</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// .#......</span>
+  <span class="c">// #.......</span>
+  <span class="c">// .######.</span>
+  <span class="c">// ........</span>
   0x00, 0x7C, 0x00, 0x00, 0x40, 0x80, 0x7E, 0x00,
-  // char: "ん" (8x8)
-  // ...#....
-  // ...#....
-  // ..#.....
-  // ..##....
-  // .#..#.#.
-  // .#..#.#.
-  // #....#..
-  // ........
+  <span class="c">// char: "ん" (8x8)</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ..#.....</span>
+  <span class="c">// ..##....</span>
+  <span class="c">// .#..#.#.</span>
+  <span class="c">// .#..#.#.</span>
+  <span class="c">// #....#..</span>
+  <span class="c">// ........</span>
   0x10, 0x10, 0x20, 0x30, 0x4A, 0x4A, 0x84, 0x00,
-  // char: "に" (8x8)
-  // #.......
-  // #..###..
-  // #.......
-  // #.......
-  // #..#....
-  // #.#.....
-  // #..####.
-  // ........
+  <span class="c">// char: "に" (8x8)</span>
+  <span class="c">// #.......</span>
+  <span class="c">// #..###..</span>
+  <span class="c">// #.......</span>
+  <span class="c">// #.......</span>
+  <span class="c">// #..#....</span>
+  <span class="c">// #.#.....</span>
+  <span class="c">// #..####.</span>
+  <span class="c">// ........</span>
   0x80, 0x9C, 0x80, 0x80, 0x90, 0xA0, 0x9E, 0x00,
-  // char: "ち" (8x8)
-  // ..#.....
-  // #######.
-  // ..#.....
-  // .#.###..
-  // .##...#.
-  // .....#..
-  // ..###...
-  // ........
+  <span class="c">// char: "ち" (8x8)</span>
+  <span class="c">// ..#.....</span>
+  <span class="c">// #######.</span>
+  <span class="c">// ..#.....</span>
+  <span class="c">// .#.###..</span>
+  <span class="c">// .##...#.</span>
+  <span class="c">// .....#..</span>
+  <span class="c">// ..###...</span>
+  <span class="c">// ........</span>
   0x20, 0xFE, 0x20, 0x5C, 0x62, 0x04, 0x38, 0x00,
-  // char: "は" (8x8)
-  // #...#...
-  // #.#####.
-  // #...#...
-  // #...#...
-  // #.###...
-  // ##..##..
-  // #.###.#.
-  // ........
+  <span class="c">// char: "は" (8x8)</span>
+  <span class="c">// #...#...</span>
+  <span class="c">// #.#####.</span>
+  <span class="c">// #...#...</span>
+  <span class="c">// #...#...</span>
+  <span class="c">// #.###...</span>
+  <span class="c">// ##..##..</span>
+  <span class="c">// #.###.#.</span>
+  <span class="c">// ........</span>
   0x88, 0xBE, 0x88, 0x88, 0xB8, 0xCC, 0xBA, 0x00
 };
 
-const uint8_t CHAR_W = 8;  // 1 文字の幅（ドット）
-const uint8_t CHAR_H = 8;  // 1 文字の高さ（ドット）
-const uint8_t BYTES_PER_CHAR = (CHAR_W + 7) / 8 * CHAR_H;  // 1 文字のバイト数（8×8 なら 8）
+const uint8_t CHAR_W = 8;  <span class="c">// 1 文字の幅（ドット）</span>
+const uint8_t CHAR_H = 8;  <span class="c">// 1 文字の高さ（ドット）</span>
+const uint8_t BYTES_PER_CHAR = (CHAR_W + 7) / 8 * CHAR_H;  <span class="c">// 1 文字のバイト数（8×8 なら 8）</span>
 const uint8_t CHAR_COUNT = sizeof(font_data) / BYTES_PER_CHAR;
 
 void setup() {
-  // 128×64 のモジュールの多くは I2C アドレス 0x3C（0x3D のものもある）
+  <span class="c">// 128×64 のモジュールの多くは I2C アドレス 0x3C（0x3D のものもある）</span>
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
-    for (;;) {}  // 初期化に失敗したら止める（配線とアドレスを確かめる）
+    for (;;) {}  <span class="c">// 初期化に失敗したら止める（配線とアドレスを確かめる）</span>
   }
   display.clearDisplay();
   for (uint8_t i = 0; i &lt; CHAR_COUNT; i++) {
-    // i 文字目のデータの先頭を渡して、8×8 のビットマップとして描く
+    <span class="c">// i 文字目のデータの先頭を渡して、8×8 のビットマップとして描く</span>
     display.drawBitmap(i * CHAR_W, 0, font_data + i * BYTES_PER_CHAR, CHAR_W, CHAR_H, SSD1306_WHITE);
   }
-  display.display();  // ここで初めて画面に送られる
+  display.display();  <span class="c">// ここで初めて画面に送られる</span>
 }
 
 void loop() {}</code></pre>
+            </div>
+            <h3>知っておくと困らないこと</h3>
             <ul>
-              <li><code>drawBitmap</code> の 3 番目の引数に、<code>font_data + i * BYTES_PER_CHAR</code>（i 文字目のデータの先頭）を渡しています。<code>const uint8_t</code> の配列を渡すと、<code>drawBitmap</code> はフラッシュから読み出す処理（<code>pgm_read_byte</code>）で読むので、PROGMEM の配列をそのまま渡せます。</li>
-              <li><code>display.display()</code> を呼ぶまで、画面は変わりません。<code>drawBitmap</code> は画面バッファに描くだけです。</li>
-              <li>Adafruit_SSD1306 は <code>begin()</code> のときに、128×64 なら 1,024 バイトの画面バッファを確保します。Uno の SRAM は 2,048 バイトしかないので、フォントのデータを PROGMEM でフラッシュに置いておくのが大事です。このスケッチをコンパイルすると、グローバル変数は 344 バイトでした（画面バッファは実行時に確保されるので、この数字には入りません）。</li>
+              <li><code>display.display()</code> を呼ぶまで、画面は変わりません。<code>drawBitmap</code> は、送る前の画面バッファに描くだけです。</li>
+              <li>配列に付いている <code>PROGMEM</code> は消さないでください。データが SRAM ではなくフラッシュに置かれます。Uno の SRAM は 2,048 バイトしかなく、画面バッファだけで 1,024 バイトを使います。</li>
+              <li>文字数は配列の大きさから計算しているので、文字を増やしても <code>CHAR_COUNT</code> は直さずに済みます。横に入るのは 16 文字までです。</li>
             </ul>
           </section>
 
           <section>
-            <h2 id="why">なぜこの設定で合うのか</h2>
-            <p>
-              Adafruit_GFX の <code>drawBitmap</code> は、ビットマップを上の行から順に読み、1 行を「(幅 + 7) / 8」バイトとして、各バイトの最上位ビット（<code>0x80</code>）から左→右へ描きます（ライブラリの Adafruit_GFX.cpp の <code>drawBitmap</code> でこの処理を確かめられます）。「Arduino / C言語」の出力は次の設定なので、この読み方とそのまま一致します。
-            </p>
-            <table>
-              <thead>
-                <tr><th>設定</th><th>値</th><th>意味</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>構造</td><td>ビットパック（行方向）</td><td>横に並んだ 8 ドットを 1 バイトに詰める</td></tr>
-                <tr><td>ビット順</td><td>MSB first</td><td>左端のドットを最上位ビットに入れる</td></tr>
-                <tr><td>表記</td><td>16進数</td><td>書き方だけの違いで、10 進・2 進にしても値は同じ</td></tr>
-              </tbody>
-            </table>
-            <p>
-              幅が 8 の倍数でないとき（たとえば 12 ドット）は 1 行が 2 バイトになり、余ったビットは 0 で埋まります。<code>drawBitmap</code> も 1 行を「(幅 + 7) / 8」バイトとして読むので、このときもそのまま渡せます。スケッチの <code>BYTES_PER_CHAR</code> も同じ式で計算しています。並び方の詳しい説明は「<a href="/guide/output-format/">出力の読み方</a>」にまとめています。
-            </p>
+            <h2 id="trouble">うまく表示されないとき</h2>
+            <dl class="g-fix">
+              <div><dt>何も表示されない</dt><dd>配線（Uno は SDA が A4、SCL が A5）を見直します。合っていれば、スケッチの <code>0x3C</code> を <code>0x3D</code> に変えて書き込みます。モジュールによって I2C のアドレスが違うためです。</dd></div>
+              <div><dt>文字が左右反転している</dt><dd>「ビット順」が合っていません。<code>drawBitmap</code> には MSB first、<code>drawXBMP</code> には LSB first の配列を渡します。</dd></div>
+              <div><dt>文字が斜めにずれて崩れる</dt><dd>ツールで選んだドットサイズと、スケッチの <code>CHAR_W</code>・<code>CHAR_H</code> をそろえます。</dd></div>
+              <div><dt>違う文字が出る</dt><dd>配列の文字は、ツールに入れた順に並びます。コメントの <code>char:</code> で順番を見ます。</dd></div>
+              <div><dt>動きが不安定になる、勝手に再起動する</dt><dd>SRAM が足りていません。配列に <code>PROGMEM</code> が付いているか、他に大きな配列を SRAM に置いていないかを見ます。</dd></div>
+            </dl>
           </section>
 
           <section>
             <h2 id="bigger">文字を大きく表示する</h2>
-            <p>8×8 の文字は、128×64 の画面に 1 行 16 文字入る大きさで、小さく感じることがあります。大きくする方法は 2 つあります。</p>
+            <p>8×8 の文字は、128×64 の画面では小さく見えます。形のきれいさを取るなら DotGothic16、データの小ささを取るなら 2 倍に広げる方法が合います。</p>
+            <figure class="g-fig">
+            <div class="g-stage"><div class="oleds"><div><svg class="" viewBox="-3 -3 134 70" role="img" aria-label="8×8 の「こんにちは」" shape-rendering="geometricPrecision"><rect class="dev-screen" x="-3" y="-3" width="134" height="70" rx="2"/><path class="dev-on" d="M1 1h5v1h-5zM1 4h1v1h-1zM0 5h1v1h-1zM1 6h6v1h-6zM11 0h1v1h-1zM11 1h1v1h-1zM10 2h1v1h-1zM10 3h2v1h-2zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM16 0h1v1h-1zM16 1h1v1h-1zM19 1h3v1h-3zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM16 6h1v1h-1zM19 6h4v1h-4zM26 0h1v1h-1zM24 1h7v1h-7zM26 2h1v1h-1zM25 3h1v1h-1zM27 3h3v1h-3zM25 4h2v1h-2zM30 4h1v1h-1zM29 5h1v1h-1zM26 6h3v1h-3zM32 0h1v1h-1zM36 0h1v1h-1zM32 1h1v1h-1zM34 1h5v1h-5zM32 2h1v1h-1zM36 2h1v1h-1zM32 3h1v1h-1zM36 3h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM32 5h2v1h-2zM36 5h2v1h-2zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1z"/></svg><p>8×8 のまま<span>5 文字で 40 バイト</span></p></div><div><svg class="" viewBox="-3 -3 134 70" role="img" aria-label="8×8 を 2 倍に広げた「こんにちは」" shape-rendering="geometricPrecision"><rect class="dev-screen" x="-3" y="-3" width="134" height="70" rx="2"/><path class="dev-on" d="M2 2h10v2h-10zM2 8h2v2h-2zM0 10h2v2h-2zM2 12h12v2h-12zM22 0h2v2h-2zM22 2h2v2h-2zM20 4h2v2h-2zM20 6h4v2h-4zM18 8h2v2h-2zM24 8h2v2h-2zM28 8h2v2h-2zM18 10h2v2h-2zM24 10h2v2h-2zM28 10h2v2h-2zM16 12h2v2h-2zM26 12h2v2h-2zM32 0h2v2h-2zM32 2h2v2h-2zM38 2h6v2h-6zM32 4h2v2h-2zM32 6h2v2h-2zM32 8h2v2h-2zM38 8h2v2h-2zM32 10h2v2h-2zM36 10h2v2h-2zM32 12h2v2h-2zM38 12h8v2h-8zM52 0h2v2h-2zM48 2h14v2h-14zM52 4h2v2h-2zM50 6h2v2h-2zM54 6h6v2h-6zM50 8h4v2h-4zM60 8h2v2h-2zM58 10h2v2h-2zM52 12h6v2h-6zM64 0h2v2h-2zM72 0h2v2h-2zM64 2h2v2h-2zM68 2h10v2h-10zM64 4h2v2h-2zM72 4h2v2h-2zM64 6h2v2h-2zM72 6h2v2h-2zM64 8h2v2h-2zM68 8h6v2h-6zM64 10h4v2h-4zM72 10h4v2h-4zM64 12h2v2h-2zM68 12h6v2h-6zM76 12h2v2h-2z"/></svg><p>1 ドットを 2×2 に<span>40 バイトのまま</span></p></div><div><svg class="" viewBox="-3 -3 134 70" role="img" aria-label="16×16 の「こんにちは」" shape-rendering="geometricPrecision"><rect class="dev-screen" x="-3" y="-3" width="134" height="70" rx="2"/><path class="dev-on" d="M3 2h10v1h-10zM3 3h10v1h-10zM3 9h1v1h-1zM2 10h2v1h-2zM2 11h1v1h-1zM2 12h3v1h-3zM13 12h1v1h-1zM3 13h11v1h-11zM5 14h8v1h-8zM22 0h1v1h-1zM22 1h1v1h-1zM22 2h1v1h-1zM21 3h2v1h-2zM21 4h1v1h-1zM20 5h2v1h-2zM20 6h1v1h-1zM19 7h2v1h-2zM22 7h2v1h-2zM30 7h1v1h-1zM19 8h6v1h-6zM30 8h1v1h-1zM19 9h3v1h-3zM24 9h1v1h-1zM30 9h1v1h-1zM18 10h3v1h-3zM24 10h1v1h-1zM29 10h2v1h-2zM18 11h2v1h-2zM24 11h1v1h-1zM29 11h1v1h-1zM17 12h2v1h-2zM24 12h1v1h-1zM28 12h2v1h-2zM17 13h1v1h-1zM24 13h5v1h-5zM17 14h1v1h-1zM25 14h3v1h-3zM35 1h1v1h-1zM35 2h1v1h-1zM35 3h1v1h-1zM38 3h8v1h-8zM34 4h2v1h-2zM38 4h8v1h-8zM34 5h1v1h-1zM34 6h1v1h-1zM34 7h1v1h-1zM34 8h1v1h-1zM34 9h1v1h-1zM34 10h1v1h-1zM38 10h1v1h-1zM34 11h1v1h-1zM38 11h1v1h-1zM34 12h1v1h-1zM38 12h2v1h-2zM34 13h1v1h-1zM39 13h7v1h-7zM34 14h1v1h-1zM40 14h6v1h-6zM55 0h1v1h-1zM55 1h1v1h-1zM54 2h2v1h-2zM50 3h11v1h-11zM50 4h11v1h-11zM53 5h1v1h-1zM52 6h2v1h-2zM52 7h8v1h-8zM51 8h10v1h-10zM51 9h3v1h-3zM60 9h2v1h-2zM51 10h1v1h-1zM61 10h1v1h-1zM61 11h1v1h-1zM59 12h3v1h-3zM52 13h9v1h-9zM52 14h7v1h-7zM66 1h2v1h-2zM74 1h2v1h-2zM66 2h2v1h-2zM74 2h2v1h-2zM65 3h2v1h-2zM74 3h2v1h-2zM65 4h2v1h-2zM68 4h11v1h-11zM65 5h2v1h-2zM69 5h9v1h-9zM65 6h2v1h-2zM74 6h2v1h-2zM65 7h2v1h-2zM74 7h2v1h-2zM65 8h2v1h-2zM74 8h2v1h-2zM65 9h2v1h-2zM74 9h2v1h-2zM65 10h2v1h-2zM69 10h7v1h-7zM65 11h2v1h-2zM68 11h9v1h-9zM65 12h2v1h-2zM68 12h2v1h-2zM74 12h4v1h-4zM65 13h2v1h-2zM69 13h6v1h-6zM77 13h2v1h-2zM66 14h1v1h-1zM70 14h4v1h-4zM77 14h1v1h-1z"/></svg><p>DotGothic16<span>5 文字で 160 バイト</span></p></div></div></div>
+            <figcaption>同じ画面に「こんにちは」を出したところ。</figcaption>
+          </figure>
             <h3>DotGothic16（16×16）で作り直す</h3>
-            <p>
-              フォントで「DotGothic16 (16x16)」を選ぶと、ドットサイズが 16 になり、1 文字 32 バイトの配列になります。スケッチの <code>CHAR_W</code> と <code>CHAR_H</code> を 16 に変えれば、<code>BYTES_PER_CHAR</code> は自動で 32 になり、同じ <code>drawBitmap</code> で描けます。
-            </p>
-            <h3>8×8 のデータのまま、1 ドットを 2×2 に広げて描く</h3>
-            <p>データを増やさずに大きく見せたいときは、1 ドットを <code>fillRect</code> で 2×2 の四角として描きます。上のスケッチに次の関数を足し、<code>drawBitmap</code> の代わりに <code>drawChar2x(i * 16, 0, font_data + i * 8)</code> のように呼びます。</p>
-            <pre><code>// 1 ドットを 2×2 に広げて描く（8×8 の文字を 16×16 の大きさで表示する）
+            <p>ツールのフォントを「DotGothic16 (16x16)」に変えて、出力し直します。スケッチは <code>CHAR_W</code> と <code>CHAR_H</code> を 16 に変えるだけです。横には 8 文字まで入ります。</p>
+            <h3>8×8 のデータのまま、1 ドットを 2×2 に広げる</h3>
+            <p>スケッチに次の関数を足し、<code>drawBitmap</code> の行を <code>drawChar2x(i * 16, 0, font_data + i * 8);</code> に替えます。3 倍や 4 倍にするときは、関数の中の 2 と、呼び出す側の 16 を変えます。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>足す関数</span></div>
+              <pre tabindex="0"><code><span class="c">// 1 ドットを 2×2 に広げて描く（8×8 の文字を 16×16 の大きさで表示する）</span>
 void drawChar2x(int16_t x, int16_t y, const uint8_t *glyph) {
   for (uint8_t row = 0; row &lt; 8; row++) {
-    uint8_t bits = pgm_read_byte(glyph + row);  // 1 行ぶん（bit7 が左端）
+    uint8_t bits = pgm_read_byte(glyph + row);  <span class="c">// 1 行ぶん（bit7 が左端）</span>
     for (uint8_t col = 0; col &lt; 8; col++) {
       if (bits &amp; (0x80 &gt;&gt; col)) {
         display.fillRect(x + col * 2, y + row * 2, 2, 2, SSD1306_WHITE);
@@ -370,71 +373,82 @@ void drawChar2x(int16_t x, int16_t y, const uint8_t *glyph) {
     }
   }
 }</code></pre>
-            <p>この関数は、配列の読み方（1 バイト = 1 行、<code>bit7</code> が左端）をそのまま書いたものです。3 倍・4 倍にしたいときは、2 のところを変えます。</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 id="why">なぜこの設定で合うのか</h2>
+            <p><code>drawBitmap</code> は、上の行から順に、各バイトの一番上の桁（<code>0x80</code>）を左端として描きます。「Arduino / C言語」の出力も同じ並びなので、そのまま渡せます。</p>
+            <div class="g-scroll" tabindex="0" role="region" aria-label="表"><table><thead><tr><th>設定</th><th>値</th><th>意味</th></tr></thead><tbody>
+              <tr><td>構造</td><td>ビットパック（行方向）</td><td>横に並んだ 8 ドットを 1 バイトに詰める</td></tr>
+              <tr><td>ビット順</td><td>MSB first</td><td>左端のドットを一番上の桁に入れる</td></tr>
+              <tr><td>表記</td><td>16進数</td><td>書き方だけの違い。10 進や 2 進にしても値は同じ</td></tr>
+            </tbody></table></div>
+            <p>幅が 8 の倍数でないとき（12 ドットなど）は 1 行が 2 バイトになり、余った桁は 0 で埋まります。<code>drawBitmap</code> も 1 行を「(幅 + 7) / 8」バイトとして読むので、そのまま渡せます。並びの違いは「<a href="/guide/output-format/">出力の読み方</a>」で、図を切り替えて見比べられます。</p>
           </section>
 
           <section>
             <h2 id="u8g2">U8g2 を使う場合</h2>
-            <p>
-              U8g2 ライブラリで描くときは、<code>drawXBMP</code> を使います。<code>drawXBMP</code> は XBM 形式、つまり各バイトの<strong>最下位ビットが左端</strong>のデータを読みます（u8g2_bitmap.c の <code>u8g2_DrawHXBMP</code>）。そのため、ツールで「詳細」モードに切り替え、「ビット順」を「LSB first」にして出力し直します。
-            </p>
-            <pre><code>#include &lt;U8g2lib.h&gt;
+            <p>U8g2 では <code>drawXBMP</code> で描きます。こちらは各バイトの<strong>一番下の桁が左端</strong>なので、ツールを「詳細」モードに切り替え、「ビット順」を「LSB first」にして出力し直します。</p>
+            <div class="g-code">
+              <div class="g-code-bar"><span>U8g2 のスケッチの全体</span></div>
+              <pre tabindex="0"><code>#include &lt;U8g2lib.h&gt;
 #include &lt;Wire.h&gt;
 
-// 128×64・I2C 接続の SSD1306。F はバッファを全画面ぶん持つ版
+<span class="c">// 128×64・I2C 接続の SSD1306。F はバッファを全画面ぶん持つ版</span>
 U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
 
-// ↓ ビット順を LSB first にして出力したもの
+<span class="c">// ↓ ビット順を LSB first にして出力したもの</span>
 const uint8_t font_data[] PROGMEM = {
-  // char: "こ" (8x8)
-  // ........
-  // .#####..
-  // ........
-  // ........
-  // .#......
-  // #.......
-  // .######.
-  // ........
+  <span class="c">// char: "こ" (8x8)</span>
+  <span class="c">// ........</span>
+  <span class="c">// .#####..</span>
+  <span class="c">// ........</span>
+  <span class="c">// ........</span>
+  <span class="c">// .#......</span>
+  <span class="c">// #.......</span>
+  <span class="c">// .######.</span>
+  <span class="c">// ........</span>
   0x00, 0x3E, 0x00, 0x00, 0x02, 0x01, 0x7E, 0x00,
-  // char: "ん" (8x8)
-  // ...#....
-  // ...#....
-  // ..#.....
-  // ..##....
-  // .#..#.#.
-  // .#..#.#.
-  // #....#..
-  // ........
+  <span class="c">// char: "ん" (8x8)</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ...#....</span>
+  <span class="c">// ..#.....</span>
+  <span class="c">// ..##....</span>
+  <span class="c">// .#..#.#.</span>
+  <span class="c">// .#..#.#.</span>
+  <span class="c">// #....#..</span>
+  <span class="c">// ........</span>
   0x08, 0x08, 0x04, 0x0C, 0x52, 0x52, 0x21, 0x00,
-  // char: "に" (8x8)
-  // #.......
-  // #..###..
-  // #.......
-  // #.......
-  // #..#....
-  // #.#.....
-  // #..####.
-  // ........
+  <span class="c">// char: "に" (8x8)</span>
+  <span class="c">// #.......</span>
+  <span class="c">// #..###..</span>
+  <span class="c">// #.......</span>
+  <span class="c">// #.......</span>
+  <span class="c">// #..#....</span>
+  <span class="c">// #.#.....</span>
+  <span class="c">// #..####.</span>
+  <span class="c">// ........</span>
   0x01, 0x39, 0x01, 0x01, 0x09, 0x05, 0x79, 0x00,
-  // char: "ち" (8x8)
-  // ..#.....
-  // #######.
-  // ..#.....
-  // .#.###..
-  // .##...#.
-  // .....#..
-  // ..###...
-  // ........
+  <span class="c">// char: "ち" (8x8)</span>
+  <span class="c">// ..#.....</span>
+  <span class="c">// #######.</span>
+  <span class="c">// ..#.....</span>
+  <span class="c">// .#.###..</span>
+  <span class="c">// .##...#.</span>
+  <span class="c">// .....#..</span>
+  <span class="c">// ..###...</span>
+  <span class="c">// ........</span>
   0x04, 0x7F, 0x04, 0x3A, 0x46, 0x20, 0x1C, 0x00,
-  // char: "は" (8x8)
-  // #...#...
-  // #.#####.
-  // #...#...
-  // #...#...
-  // #.###...
-  // ##..##..
-  // #.###.#.
-  // ........
+  <span class="c">// char: "は" (8x8)</span>
+  <span class="c">// #...#...</span>
+  <span class="c">// #.#####.</span>
+  <span class="c">// #...#...</span>
+  <span class="c">// #...#...</span>
+  <span class="c">// #.###...</span>
+  <span class="c">// ##..##..</span>
+  <span class="c">// #.###.#.</span>
+  <span class="c">// ........</span>
   0x11, 0x7D, 0x11, 0x11, 0x1D, 0x33, 0x5D, 0x00
 };
 
@@ -448,79 +462,47 @@ void setup() {
 }
 
 void loop() {}</code></pre>
+            </div>
             <ul>
-              <li>
-                U8g2 には <code>drawBitmap</code> もありますが、この関数はフラッシュから読み出す処理を通らず、ポインタの先をそのまま読みます。そのため、Uno などの AVR で PROGMEM に置いた配列には使えません。PROGMEM の配列は <code>drawXBMP</code> で描きます。
-              </li>
-              <li>
-                コンストラクタ名に <code>_F_</code> が付く版は画面バッファ 1,024 バイトを最初から確保するので、このスケッチのグローバル変数は 1,556 バイト（Uno の SRAM の 75%）でした。メモリが足りなくなったら、<code>_1_</code> や <code>_2_</code> が付くページバッファ版に替える方法があります（描き方が <code>firstPage()</code> / <code>nextPage()</code> のループに変わります）。
-              </li>
+              <li>U8g2 にも <code>drawBitmap</code> がありますが、フラッシュから読み出す処理を通りません。Uno で <code>PROGMEM</code> の配列を描くときは <code>drawXBMP</code> を使います。</li>
+              <li>このスケッチは画面バッファを最初から全部持つので、変数だけで Uno の SRAM の 75%（1,556 バイト）を使います。足りなくなったら、名前に <code>_1_</code> や <code>_2_</code> が付く版に替えます。描き方は <code>firstPage()</code> と <code>nextPage()</code> のループに変わります。</li>
             </ul>
           </section>
 
           <section>
-            <h2 id="trouble">うまく表示されないとき</h2>
-            <table>
-              <thead>
-                <tr><th>症状</th><th>確かめること</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>何も表示されない</td><td>I2C アドレス（多くは <code>0x3C</code>、モジュールによっては <code>0x3D</code>）、配線（Uno は SDA が A4・SCL が A5）、<code>display.display()</code> の呼び忘れ</td></tr>
-                <tr><td>文字が左右反転して見える</td><td>ビット順。<code>drawBitmap</code> は MSB first、<code>drawXBMP</code> は LSB first のデータを読む</td></tr>
-                <tr><td>文字が斜めにずれて崩れる</td><td>ツールで選んだドットサイズと、スケッチの <code>CHAR_W</code>・<code>CHAR_H</code> が揃っているか</td></tr>
-                <tr><td>違う文字が出る</td><td>配列の文字は入力した順に並ぶ。コメントの <code>char:</code> で順番を確かめる</td></tr>
-                <tr><td>動きが不安定・勝手に再起動する</td><td>SRAM の不足。配列に <code>PROGMEM</code> が付いているか、ほかに大きな配列を SRAM に置いていないか</td></tr>
-              </tbody>
-            </table>
+            <h2 id="misaki">美咲フォントについて</h2>
+            <p>美咲フォントは、門真なむ氏が作った 8×8 ドットの日本語フォントです。JIS 第一・第二水準の漢字まで入っています。ほとんどの文字が 7×7 ドットの中に収まるので、隙間なく並べても字と字がくっつきません（<a href="https://littlelimit.net/misaki.htm">配布元</a>の説明より）。</p>
+            <p>ツールに入っているのは「美咲ゴシック第2」です。作品や製品に使うときは、配布元のライセンスの説明を読んでください。</p>
           </section>
 
           <section>
-            <h2 id="misaki">美咲フォントについて</h2>
-            <p>
-              美咲フォントは、門真なむ氏が作った 8×8 ドットの日本語ビットマップフォントで、JIS 第一・第二水準の漢字を収めています。一部の記号を除いてすべての文字が 7×7 ドットの範囲に収まっているので、文字を隙間なく並べても字間と行間が空きます（<a href="https://littlelimit.net/misaki.htm">配布元</a>の説明より）。上の出力でも、どの文字も右端の列と一番下の行が空いています。
-            </p>
-            <p>
-              Font to Binary Converter に同梱しているのは「美咲ゴシック第2」（misaki_gothic_2nd.ttf）で、半角文字は 3×7 ドット、全角の仮名は 7×7 ドットをいっぱいに使う字形です。美咲フォントは作者の定めるライセンスで配布されています。作品や製品に使うときは、配布元のライセンスの説明を確かめてください。
-            </p>
-            <p>LED マトリクスに出したいときは「<a href="/guide/led-matrix-max7219/">8×8 LED マトリクスに文字を出す</a>」を参考にしてください。</p>
+            <h2 id="next">次に読む</h2>
+            <ul class="g-rows is-text">
+              <li><a href="/guide/led-matrix-max7219/"><span><span class="t">8×8 の LED マトリクス（MAX7219）に文字を出す</span><span class="d">1 文字ずつ出す方法と、長い言葉を横に流す方法。</span></span></a></li>
+              <li><a href="/guide/output-format/"><span><span class="t">他の表示器やライブラリに合わせる</span><span class="d">drawBitmap・drawXBMP・MicroPython など、描き方ごとに選ぶ設定の表と、配列の読み方。</span></span></a></li>
+            </ul>
           </section>
         </article>
 
-        <!-- 右の列（幅 300px）。将来の広告枠はこの列か、本文の section の間に高さを決めて置く -->
-        <aside class="guide-aside">
-          <div class="guide-aside-sticky space-y-5">
-            <nav aria-labelledby="toc-title" class="rounded-lg border bg-card p-4">
-              <h2 id="toc-title" class="mb-2 font-bold">この記事の内容</h2>
-              <ol class="list-decimal space-y-1 pl-5"><li><a href="#fit">この方法が向いている場面</a></li><li><a href="#parts">用意するもの</a></li><li><a href="#make">配列を作る</a></li><li><a href="#sketch">スケッチ</a></li><li><a href="#why">なぜこの設定で合うのか</a></li><li><a href="#bigger">文字を大きく表示する</a></li><li><a href="#u8g2">U8g2 を使う場合</a></li><li><a href="#trouble">うまく表示されないとき</a></li><li><a href="#misaki">美咲フォントについて</a></li></ol>
-            </nav>
-            <div class="rounded-lg border bg-card p-4">
-              <h2 class="mb-2 font-bold">ほかのガイド</h2>
-              <ul class="list-disc space-y-1 pl-5"><li><a href="/guide/led-matrix-max7219/">8×8 LED マトリクスに文字を出す</a></li><li><a href="/guide/output-format/">出力の読み方</a></li></ul>
-            </div>
-            <div class="rounded-lg border bg-card p-4">
-              <p class="mb-3">文字を入力するだけで、C / Arduino / Python などの配列を作れます。インストールは要りません。</p>
-              <a href="/" class="inline-block rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground no-underline hover:opacity-90">Font to Binary Converter を開く</a>
-            </div>
-          </div>
+        <aside class="g-aside">
+          <nav class="g-toc" aria-labelledby="toc-title">
+            <p id="toc-title">このページの内容</p>
+            <ol><li><a href="#fit">向いている場面</a></li><li><a href="#parts">用意するもの</a></li><li><a href="#make">配列を作る</a></li><li><a href="#sketch">スケッチを書き込む</a></li><li><a href="#trouble">うまく表示されないとき</a></li><li><a href="#bigger">文字を大きく表示する</a></li><li><a href="#why">なぜこの設定で合うのか</a></li><li><a href="#u8g2">U8g2 を使う場合</a></li><li><a href="#misaki">美咲フォントについて</a></li></ol>
+          </nav>
         </aside>
       </div>
     </main>
 
-    <footer class="mt-10 border-t">
-      <div class="container mx-auto px-4 py-4 text-center text-xs text-muted-foreground">
-        Fonts:
-        <a class="underline hover:text-foreground" href="/fonts/OFL.txt">DotGothic16 (OFL-1.1)</a>,
-        <a class="underline hover:text-foreground" href="/fonts/MISAKI-LICENSE.txt">Misaki Gothic 2nd</a>
-        ·
-        <a class="underline hover:text-foreground" href="/third-party-licenses.txt">ライセンス</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://github.com/takushio2525/font-to-bin">GitHub</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/">作者: takushio2525</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
-        ·
-        <a class="underline hover:text-foreground" href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
+    <footer class="g-foot">
+      <div class="g-wrap">
+        <a href="/fonts/OFL.txt">DotGothic16（OFL-1.1）</a>
+        <a href="/fonts/MISAKI-LICENSE.txt">美咲フォント</a>
+        <a href="/third-party-licenses.txt">ライセンス</a>
+        <a href="https://github.com/takushio2525/font-to-bin">GitHub</a>
+        <a href="https://takushio2525.com/">作者: takushio2525</a>
+        <a href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
+        <!-- 押すと consent.js が同意バナーをその場で開き直す -->
+        <a href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
       </div>
     </footer>
   </body>

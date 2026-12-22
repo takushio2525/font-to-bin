@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content-Security-Policy の meta はビルド時に csp.ts が <meta charset> の直後へ差し込む -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script src="/theme-init.js"></script>
+
+    <!-- Cookie 同意と GA4 はツール本体（/index.html）と同じ順番で読む（ga-config.js が先で同期・consent.js は async。gtag.js は consent.js が差し込む） -->
+    <script src="/ga-config.js"></script>
+    <script async src="https://takushio2525.com/consent/consent.js" data-ga-id="G-30GVXMB0GH"></script>
+    <!-- コードの「コピー」ボタンを足すだけ。動かなくても本文はすべて読める -->
+    <script defer src="/guide-copy.js"></script>
+    <meta name="google-adsense-account" content="ca-pub-3136871606832456" />
+
+    <title>Font to Binary Converter の使い方：文字をドットの配列にしてマイコンの画面に出す | Font to Binary Converter</title>
+    <meta name="description" content="出したい文字をドットの配列にして、OLED や LED マトリクスに表示するまでの使い方。表示器ごとの手順、ツールの 4 つの操作、フォントの選び方、3 つのモードの使い分けを画面の写真つきで説明します。" />
+    <link rel="canonical" href="https://font-to-bin.takushio2525.com/guide/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Font to Binary Converter" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content="Font to Binary Converter の使い方：文字をドットの配列にしてマイコンの画面に出す" />
+    <meta property="og:description" content="出したい文字をドットの配列にして、OLED や LED マトリクスに表示するまでの使い方。表示器ごとの手順、ツールの 4 つの操作、フォントの選び方、3 つのモードの使い分けを画面の写真つきで説明します。" />
+    <meta property="og:url" content="https://font-to-bin.takushio2525.com/guide/" />
+    <meta property="og:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Font to Binary Converter の操作画面" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Font to Binary Converter の使い方：文字をドットの配列にしてマイコンの画面に出す" />
+    <meta name="twitter:description" content="出したい文字をドットの配列にして、OLED や LED マトリクスに表示するまでの使い方。表示器ごとの手順、ツールの 4 つの操作、フォントの選び方、3 つのモードの使い分けを画面の写真つきで説明します。" />
+    <meta name="twitter:image" content="https://font-to-bin.takushio2525.com/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1B3A5C" />
+    <link rel="stylesheet" href="/src/guide.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://font-to-bin.takushio2525.com/guide/#page",
+            "name": "Font to Binary Converter の使い方",
+            "description": "出したい文字をドットの配列にして、OLED や LED マトリクスに表示するまでの使い方。表示器ごとの手順、ツールの 4 つの操作、フォントの選び方、3 つのモードの使い分けを画面の写真つきで説明します。",
+            "datePublished": "2026-12-23",
+            "dateModified": "2026-12-23",
+            "inLanguage": "ja",
+            "author": {
+              "@id": "https://takushio2525.com/#person"
+            },
+            "publisher": {
+              "@id": "https://takushio2525.com/#person"
+            },
+            "image": "https://font-to-bin.takushio2525.com/og-image.png",
+            "url": "https://font-to-bin.takushio2525.com/guide/",
+            "isPartOf": {
+              "@id": "https://font-to-bin.takushio2525.com/#website"
+            },
+            "about": [
+              {
+                "@type": "Thing",
+                "name": "ビットマップフォント"
+              },
+              {
+                "@type": "Thing",
+                "name": "Arduino"
+              },
+              {
+                "@type": "Thing",
+                "name": "OLED"
+              },
+              {
+                "@type": "Thing",
+                "name": "LED マトリクス"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Font to Binary Converter",
+                "item": {
+                  "@type": "WebPage",
+                  "@id": "https://font-to-bin.takushio2525.com/",
+                  "name": "Font to Binary Converter"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "使い方",
+                "item": {
+                  "@type": "WebPage",
+                  "@id": "https://font-to-bin.takushio2525.com/guide/",
+                  "name": "使い方"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://font-to-bin.takushio2525.com/#website",
+            "name": "Font to Binary Converter",
+            "url": "https://font-to-bin.takushio2525.com/"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://takushio2525.com/#person",
+            "name": "takushio2525",
+            "url": "https://takushio2525.com/profile/",
+            "sameAs": [
+              "https://github.com/takushio2525"
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="g-head">
+      <div class="g-wrap">
+        <a class="g-logo" href="/"><img src="/favicon.svg" width="26" height="26" alt="" /><span>Font to Binary Converter</span></a>
+        <a class="g-nav" href="/guide/" aria-current="page">使い方</a>
+        <a class="g-btn" href="/">ツールを開く</a>
+      </div>
+    </header>
+
+    <main class="g-wrap">
+      <div class="guide-layout">
+        <article class="guide-article">
+          <nav class="g-crumb" aria-label="パンくずリスト">
+            <ol>
+              <li><a href="/">Font to Binary Converter</a></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page">使い方</li>
+            </ol>
+          </nav>
+          <h1>Font to Binary Converter の使い方</h1>
+          <p class="g-lead">出したい文字を入れると、マイコンの画面にそのまま描ける配列になります。使う文字の分だけを持てばよいので、日本語フォントのライブラリを入れずに済みます。</p>
+
+          <figure class="g-fig">
+            <div class="g-stage"><ol class="flow"><li><span class="ch">こ</span>出したい文字</li><li><svg viewBox="0 0 8 8" width="88" height="88" role="img" aria-label="「こ」の 8×8 ドット"><rect class="dev-screen" width="8" height="8" rx=".3"/><path class="dev-on" d="M1 1h5v1h-5zM1 4h1v1h-1zM0 5h1v1h-1zM1 6h6v1h-6z"/></svg>ドットの絵にする</li><li><span class="by mono">0x00, 0x7C,<br />0x00, 0x00,<br />0x40, 0x80,<br />0x7E, 0x00,</span>数値の配列にする</li><li><svg class="" viewBox="-13 -17 154 98" role="img" aria-label="OLED の左上に「こ」と表示された画面"><rect class="dev-board" x="-13" y="-17" width="154" height="98" rx="4"/><circle class="dev-hole" cx="-7" cy="-11" r="2.6"/><circle class="dev-hole" cx="-7" cy="75" r="2.6"/><circle class="dev-hole" cx="135" cy="-11" r="2.6"/><circle class="dev-hole" cx="135" cy="75" r="2.6"/><rect class="dev-screen" x="-3" y="-3" width="134" height="70" rx="2"/><path class="dev-on" d="M1 1h5v1h-5zM1 4h1v1h-1zM0 5h1v1h-1zM1 6h6v1h-6z"/></svg>画面に描く</li></ol></div>
+            <figcaption>ツールが受け持つのは、真ん中の 2 つです。文字をドットの絵にして、スケッチに貼れる数値に変えます。</figcaption>
+          </figure>
+
+          <section>
+            <h2 id="choose">何に表示しますか</h2>
+            <ul class="g-rows">
+              <li><a href="/guide/arduino-oled-misaki/"><span aria-hidden="true"><svg class="" viewBox="-13 -17 154 98"><rect class="dev-board" x="-13" y="-17" width="154" height="98" rx="4"/><circle class="dev-hole" cx="-7" cy="-11" r="2.6"/><circle class="dev-hole" cx="-7" cy="75" r="2.6"/><circle class="dev-hole" cx="135" cy="-11" r="2.6"/><circle class="dev-hole" cx="135" cy="75" r="2.6"/><rect class="dev-screen" x="-3" y="-3" width="134" height="70" rx="2"/><path class="dev-on" d="M1 1h5v1h-5zM1 4h1v1h-1zM0 5h1v1h-1zM1 6h6v1h-6zM11 0h1v1h-1zM11 1h1v1h-1zM10 2h1v1h-1zM10 3h2v1h-2zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM16 0h1v1h-1zM16 1h1v1h-1zM19 1h3v1h-3zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM16 6h1v1h-1zM19 6h4v1h-4zM26 0h1v1h-1zM24 1h7v1h-7zM26 2h1v1h-1zM25 3h1v1h-1zM27 3h3v1h-3zM25 4h2v1h-2zM30 4h1v1h-1zM29 5h1v1h-1zM26 6h3v1h-3zM32 0h1v1h-1zM36 0h1v1h-1zM32 1h1v1h-1zM34 1h5v1h-5zM32 2h1v1h-1zM36 2h1v1h-1zM32 3h1v1h-1zM36 3h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM32 5h2v1h-2zM36 5h2v1h-2zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1z"/></svg></span><span><span class="t">OLED（SSD1306）に日本語を出す</span><span class="d">配線からスケッチまで。文字を大きくする方法と、うまく表示されないときの直し方も。</span></span></a></li>
+              <li><a href="/guide/led-matrix-max7219/"><span aria-hidden="true"><svg viewBox="0 0 160 160" style="max-width:64px;margin-inline:auto"><rect class="dev-screen" width="160" height="160" rx="8"/><circle class="dev-led-off" cx="10" cy="10" r="8"/><circle class="dev-led-off" cx="10" cy="30" r="8"/><circle class="dev-led-off" cx="10" cy="50" r="8"/><circle class="dev-led-off" cx="10" cy="70" r="8"/><circle class="dev-led-off" cx="10" cy="90" r="8"/><circle class="dev-led-off" cx="10" cy="110" r="8"/><circle class="dev-led-off" cx="10" cy="130" r="8"/><circle class="dev-led-off" cx="10" cy="150" r="8"/><circle class="dev-led-off" cx="30" cy="10" r="8"/><circle class="dev-led-off" cx="30" cy="30" r="8"/><circle class="dev-led-off" cx="30" cy="50" r="8"/><circle class="dev-led-off" cx="30" cy="70" r="8"/><circle class="dev-led-off" cx="30" cy="90" r="8"/><circle class="dev-led-off" cx="30" cy="110" r="8"/><circle class="dev-led-off" cx="30" cy="130" r="8"/><circle class="dev-led-off" cx="30" cy="150" r="8"/><circle class="dev-led-off" cx="50" cy="10" r="8"/><circle class="dev-led-off" cx="50" cy="30" r="8"/><circle class="dev-led-off" cx="50" cy="50" r="8"/><circle class="dev-led-off" cx="50" cy="70" r="8"/><circle class="dev-led-off" cx="50" cy="90" r="8"/><circle class="dev-led-off" cx="50" cy="110" r="8"/><circle class="dev-led-off" cx="50" cy="130" r="8"/><circle class="dev-led-off" cx="50" cy="150" r="8"/><circle class="dev-led-off" cx="70" cy="10" r="8"/><circle class="dev-led-off" cx="70" cy="30" r="8"/><circle class="dev-led-off" cx="70" cy="50" r="8"/><circle class="dev-led-off" cx="70" cy="70" r="8"/><circle class="dev-led-off" cx="70" cy="90" r="8"/><circle class="dev-led-off" cx="70" cy="110" r="8"/><circle class="dev-led-off" cx="70" cy="130" r="8"/><circle class="dev-led-off" cx="70" cy="150" r="8"/><circle class="dev-led-off" cx="90" cy="10" r="8"/><circle class="dev-led-off" cx="90" cy="30" r="8"/><circle class="dev-led-off" cx="90" cy="50" r="8"/><circle class="dev-led-off" cx="90" cy="70" r="8"/><circle class="dev-led-off" cx="90" cy="90" r="8"/><circle class="dev-led-off" cx="90" cy="110" r="8"/><circle class="dev-led-off" cx="90" cy="130" r="8"/><circle class="dev-led-off" cx="90" cy="150" r="8"/><circle class="dev-led-off" cx="110" cy="10" r="8"/><circle class="dev-led-off" cx="110" cy="30" r="8"/><circle class="dev-led-off" cx="110" cy="50" r="8"/><circle class="dev-led-off" cx="110" cy="70" r="8"/><circle class="dev-led-off" cx="110" cy="90" r="8"/><circle class="dev-led-off" cx="110" cy="110" r="8"/><circle class="dev-led-off" cx="110" cy="130" r="8"/><circle class="dev-led-off" cx="110" cy="150" r="8"/><circle class="dev-led-off" cx="130" cy="10" r="8"/><circle class="dev-led-off" cx="130" cy="30" r="8"/><circle class="dev-led-off" cx="130" cy="50" r="8"/><circle class="dev-led-off" cx="130" cy="70" r="8"/><circle class="dev-led-off" cx="130" cy="90" r="8"/><circle class="dev-led-off" cx="130" cy="110" r="8"/><circle class="dev-led-off" cx="130" cy="130" r="8"/><circle class="dev-led-off" cx="130" cy="150" r="8"/><circle class="dev-led-off" cx="150" cy="10" r="8"/><circle class="dev-led-off" cx="150" cy="30" r="8"/><circle class="dev-led-off" cx="150" cy="50" r="8"/><circle class="dev-led-off" cx="150" cy="70" r="8"/><circle class="dev-led-off" cx="150" cy="90" r="8"/><circle class="dev-led-off" cx="150" cy="110" r="8"/><circle class="dev-led-off" cx="150" cy="130" r="8"/><circle class="dev-led-off" cx="150" cy="150" r="8"/><circle class="dev-led-on" cx="50" cy="10" r="8"/><circle class="dev-led-on" cx="90" cy="10" r="8"/><circle class="dev-led-on" cx="50" cy="30" r="8"/><circle class="dev-led-on" cx="110" cy="30" r="8"/><circle class="dev-led-on" cx="50" cy="50" r="8"/><circle class="dev-led-on" cx="110" cy="50" r="8"/><circle class="dev-led-on" cx="30" cy="70" r="8"/><circle class="dev-led-on" cx="110" cy="70" r="8"/><circle class="dev-led-on" cx="30" cy="90" r="8"/><circle class="dev-led-on" cx="130" cy="90" r="8"/><circle class="dev-led-on" cx="30" cy="110" r="8"/><circle class="dev-led-on" cx="130" cy="110" r="8"/><circle class="dev-led-on" cx="10" cy="130" r="8"/><circle class="dev-led-on" cx="130" cy="130" r="8"/></svg></span><span><span class="t">8×8 の LED マトリクス（MAX7219）に文字を出す</span><span class="d">1 文字ずつ出す方法と、長い言葉を横に流す方法。</span></span></a></li>
+              <li><a href="/guide/output-format/"><span aria-hidden="true"><svg viewBox="0 0 208 208" style="max-width:64px;margin-inline:auto"><rect class="dev-screen" width="208" height="208" rx="10"/><path class="dev-on" d="M78 0h26v26h-26zM52 26h26v26h-26zM104 26h26v26h-26zM52 52h26v26h-26zM104 52h26v26h-26zM52 78h26v26h-26zM104 78h26v26h-26zM52 104h78v26h-78zM52 130h26v26h-26zM104 130h26v26h-26zM52 156h26v26h-26zM104 156h26v26h-26z"/><path d="M26 0v208M0 26h208M52 0v208M0 52h208M78 0v208M0 78h208M104 0v208M0 104h208M130 0v208M0 130h208M156 0v208M0 156h208M182 0v208M0 182h208" stroke="#fff" stroke-opacity=".16" fill="none"/></svg></span><span><span class="t">他の表示器やライブラリに合わせる</span><span class="d">drawBitmap・drawXBMP・MicroPython など、描き方ごとに選ぶ設定の表と、配列の読み方。</span></span></a></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 id="steps">基本の使い方</h2>
+            <p>ツールを開くと「かんたん」モードになっています。上から 3 つ選んで、右の出力をコピーします。</p>
+            <ol class="g-steps">
+              <li>
+                <h3>文字を入れる</h3>
+                <p>「1 変換したい文字」に、画面に出したい文字を並べて入れます。配列には、入れた順に 1 文字ずつ入ります。</p>
+                <img src="/guide-img/text.webp" width="838" height="332" alt="「1 変換したい文字」の欄に「こんにちは」と入れた画面" loading="lazy" decoding="async" />
+              </li>
+              <li>
+                <h3>フォントを選ぶ</h3>
+                <p>「2 見た目」のフォントを選ぶと、ドットサイズも合う大きさに変わります。小さい画面なら Misaki Gothic (8x8)、大きく見せたいなら DotGothic16 (16x16) が合います。</p>
+                <img src="/guide-img/font.webp" width="838" height="532" alt="「2 見た目」のフォントで Misaki Gothic (8x8) を選んだ画面" loading="lazy" decoding="async" />
+              </li>
+              <li>
+                <h3>使い先を選ぶ</h3>
+                <p>「3 出力フォーマット」で、Arduino なら「Arduino / C言語」、MicroPython なら「MicroPython / bytes」を選びます。</p>
+                <img src="/guide-img/format.webp" width="838" height="566" alt="「3 出力フォーマット」で「Arduino / C言語」を選んだ画面" loading="lazy" decoding="async" />
+              </li>
+              <li>
+                <h3>コピーして貼る</h3>
+                <p>「出力」の右上にある「コピー」を押して、スケッチに貼ります。</p>
+                <img src="/guide-img/copy.webp" width="1186" height="480" alt="「出力」の欄の右上にある「コピー」のボタン" loading="lazy" decoding="async" />
+              </li>
+            </ol>
+            <p>字の形を直したいときは、上に並んだプレビューの文字を押します。1 ドットずつ描き直せて、出力にもすぐ入ります。</p>
+          </section>
+
+          <section>
+            <h2 id="modes">3 つのモードの使い分け</h2>
+            <div class="g-scroll" tabindex="0" role="region" aria-label="表"><table><thead><tr><th>モード</th><th>使うとき</th></tr></thead><tbody>
+              <tr><td><strong class="nw">かんたん</strong></td><td>初めて使うとき。使い先を選べば、並び方の設定は自動で決まります</td></tr>
+              <tr><td><strong class="nw">詳細</strong></td><td>ライブラリに合わせて「構造」や「ビット順」を変えるとき。変数名と、10 進・16 進・2 進の書き方もここで選びます</td></tr>
+              <tr><td><strong class="nw">自由</strong></td><td>文字ではなく、アイコンや図を自分で描くとき。最大 256×256 ドットの絵を、1 枚の配列にできます</td></tr>
+            </tbody></table></div>
+          </section>
+
+          <section>
+            <h2 id="fonts">フォントと大きさ</h2>
+            <p>同梱のフォントは、作られた大きさで使うと形が崩れません。Misaki Gothic は 8、DotGothic16 は 16 です。他の大きさにすると、線が途切れたり太さがばらついたりします。</p>
+            <p>手持ちの TTF・OTF・WOFF・WOFF2 も読み込めます。ファイルはブラウザの中だけで使い、どこにも送りません。</p>
+            <p class="g-note">作った配列を製品や作品に入れて配るときは、元のフォントのライセンスに従います。同梱フォントの条件は「<a href="/#faq">よくある質問</a>」にまとめています。</p>
+          </section>
+
+          <section>
+            <h2 id="save">設定を残す・人に渡す</h2>
+            <p>入れた文字と設定は、このブラウザに自動で残ります。次に開いたときも続きから始められます。</p>
+            <p>画面の右上の共有ボタンを押すと、同じ設定を開く URL をコピーできます。</p>
+            <ul>
+              <li>URL には入れた文字も入ります。人に見せたくない文字は消してから渡します。</li>
+              <li>1 ドットずつ描き直した内容は、URL に入りません。渡すときは出力の配列も一緒に送ります。</li>
+            </ul>
+          </section>
+        </article>
+
+        <aside class="g-aside">
+          <nav class="g-toc" aria-labelledby="toc-title">
+            <p id="toc-title">このページの内容</p>
+            <ol><li><a href="#choose">何に表示しますか</a></li><li><a href="#steps">基本の使い方</a></li><li><a href="#modes">3 つのモードの使い分け</a></li><li><a href="#fonts">フォントと大きさ</a></li><li><a href="#save">設定を残す・人に渡す</a></li></ol>
+          </nav>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="g-foot">
+      <div class="g-wrap">
+        <a href="/fonts/OFL.txt">DotGothic16（OFL-1.1）</a>
+        <a href="/fonts/MISAKI-LICENSE.txt">美咲フォント</a>
+        <a href="/third-party-licenses.txt">ライセンス</a>
+        <a href="https://github.com/takushio2525/font-to-bin">GitHub</a>
+        <a href="https://takushio2525.com/">作者: takushio2525</a>
+        <a href="https://takushio2525.com/privacy/">プライバシーポリシー</a>
+        <!-- 押すと consent.js が同意バナーをその場で開き直す -->
+        <a href="https://takushio2525.com/privacy/#cookie" data-tk-consent-open="">Cookie 設定</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -16,7 +16,7 @@
 - **ピクセルエディタ**: 各文字をクリックで手動編集（ペン・消しゴム・反転・回転・ミラー）
 - **設定の保存・共有**: LocalStorage 自動保存 + URL共有ボタン
 - **ダーク/ライトテーマ**、レスポンシブ、PWA manifest 同梱
-- **使い方ガイド**: [Arduino と OLED で日本語を表示する](https://font-to-bin.takushio2525.com/guide/arduino-oled-misaki/)・[8×8 LED マトリクスに文字を出す](https://font-to-bin.takushio2525.com/guide/led-matrix-max7219/)・[出力の読み方](https://font-to-bin.takushio2525.com/guide/output-format/)
+- **使い方ガイド**: [基本の使い方](https://font-to-bin.takushio2525.com/guide/)・[Arduino と OLED で日本語を表示する](https://font-to-bin.takushio2525.com/guide/arduino-oled-misaki/)・[8×8 LED マトリクスに文字を出す](https://font-to-bin.takushio2525.com/guide/led-matrix-max7219/)・[出力の読み方](https://font-to-bin.takushio2525.com/guide/output-format/)
 
 ## 開発環境
 
@@ -39,7 +39,8 @@ npm test          # ユニットテスト (vitest)
 
 ```
 .
-├── guide/                ← 使い方ガイド（JS なしの素の HTML。1 ページ 1 フォルダ）
+├── guide/                ← 使い方ガイド（JS なしで読める素の HTML。1 ページ 1 フォルダ）
+│   ├── index.html                 ← 入口（表示器から選ぶ・基本の使い方）
 │   ├── arduino-oled-misaki/index.html
 │   ├── led-matrix-max7219/index.html
 │   └── output-format/index.html
@@ -79,7 +80,8 @@ npm test          # ユニットテスト (vitest)
 │   ├── App.tsx
 │   ├── main.tsx
 │   ├── index.css
-│   └── guide.css         ← 使い方ガイドの見た目（色は index.css の変数を使う）
+│   ├── guide.css         ← 使い方ガイドの見た目
+│   └── wg-tokens.css     ← 使い方ガイドの色・角丸・字の値（色を替えるのは先頭の 5 つだけ）
 ├── tests/                         ← CSP・全ページの canonical / 構造化データ / sitemap・ライセンス文の一覧のテスト
 ├── csp.ts                         ← CSP の定義（ビルド時に meta で埋め込む）
 ├── pages.ts                       ← 公開ページの一覧（ビルドの入口と sitemap.xml の生成元）
@@ -106,11 +108,11 @@ npm test          # ユニットテスト (vitest)
 
 ## アクセス解析と Cookie 同意
 
-GA4 の計測は、ハブ takushio2525.com が配る共用の同意スクリプト（`https://takushio2525.com/consent/consent.js`、Google Consent Mode v2）が受け持ちます。各ページ（`index.html` と `guide/*/index.html`）の `<head>` では consent.js を `data-ga-id="G-30GVXMB0GH"` 付きで `async` で読み込むだけで（同期だと最初の描画を止める。#27）、gtag.js と `gtag('config')` はページに書きません（ハブの手順書でいう「新しい形」＝ basic 型）。consent.js が地域と選択を見て、読んでよいときだけ gtag.js を差し込みます。EEA・英国・スイスでは、バナーで「同意する」を選ぶまで gtag.js を読まず、Google へは何も送りません（国が判定できないときも、バナーを出さずに読みません）。それ以外の地域では、選んでいなければ国の判定の後に読み込みます。「必要なものだけ」を選ぶと、どの地域でも読み込みません。選択は `.takushio2525.com` 共通の Cookie `tk_consent` に保存され、一族の全サイトで共有されます。共有 URL の `?s=`（入力した文字と設定）は `page_location` から除いて送ります（GA4 のサイト内検索が実際の URL から `s` を読む分は別の課題として #25 に残っています）。その引数は `public/ga-config.js` が `window.tkGaConfig` に置き、consent.js が gtag.js を読む時点で評価します（同意済みの人には consent.js の実行中に評価するので、ga-config.js は必ず consent.js より前に、async / defer を付けずに置いてください）。フッターの「プライバシーポリシー」は `https://takushio2525.com/privacy/` へ、「Cookie 設定」（`data-tk-consent-open`）はバナーを開き直します。gtag.js を直接読んだり config をページ側で積んだりすると、EEA でも同意の前に送られたり page_view が二重になったりするので、`tests/csp.test.ts` がこの並びを検査しています。
+GA4 の計測は、ハブ takushio2525.com が配る共用の同意スクリプト（`https://takushio2525.com/consent/consent.js`、Google Consent Mode v2）が受け持ちます。各ページ（`index.html`・`guide/index.html`・`guide/*/index.html`）の `<head>` では consent.js を `data-ga-id="G-30GVXMB0GH"` 付きで `async` で読み込むだけで（同期だと最初の描画を止める。#27）、gtag.js と `gtag('config')` はページに書きません（ハブの手順書でいう「新しい形」＝ basic 型）。consent.js が地域と選択を見て、読んでよいときだけ gtag.js を差し込みます。EEA・英国・スイスでは、バナーで「同意する」を選ぶまで gtag.js を読まず、Google へは何も送りません（国が判定できないときも、バナーを出さずに読みません）。それ以外の地域では、選んでいなければ国の判定の後に読み込みます。「必要なものだけ」を選ぶと、どの地域でも読み込みません。選択は `.takushio2525.com` 共通の Cookie `tk_consent` に保存され、一族の全サイトで共有されます。共有 URL の `?s=`（入力した文字と設定）は `page_location` から除いて送ります（GA4 のサイト内検索が実際の URL から `s` を読む分は別の課題として #25 に残っています）。その引数は `public/ga-config.js` が `window.tkGaConfig` に置き、consent.js が gtag.js を読む時点で評価します（同意済みの人には consent.js の実行中に評価するので、ga-config.js は必ず consent.js より前に、async / defer を付けずに置いてください）。フッターの「プライバシーポリシー」は `https://takushio2525.com/privacy/` へ、「Cookie 設定」（`data-tk-consent-open`）はバナーを開き直します。gtag.js を直接読んだり config をページ側で積んだりすると、EEA でも同意の前に送られたり page_view が二重になったりするので、`tests/csp.test.ts` がこの並びを検査しています。
 
 ## セキュリティ
 
-GitHub Pages ではレスポンスヘッダを付けられないため、Content Security Policy は `csp.ts` に定義し、ビルド時に `<meta http-equiv="Content-Security-Policy">` として各ページ（`index.html` と `guide/*/index.html`）の先頭へ埋め込みます（開発サーバーでは React Refresh がインラインスクリプトを使うので付けません）。スクリプトは自サイト・`https://takushio2525.com/consent/`・Google タグだけを許し、インラインスクリプトは禁止しています（構造化データの `<script type="application/ld+json">` は実行されないデータなので対象外です）。外部のスクリプトや送信先を足すときは `csp.ts` を更新し、`npm test` と `npm run build` 後のブラウザのコンソールで CSP 違反が出ないことを確かめてください。meta の CSP では `frame-ancestors` は効きません。
+GitHub Pages ではレスポンスヘッダを付けられないため、Content Security Policy は `csp.ts` に定義し、ビルド時に `<meta http-equiv="Content-Security-Policy">` として各ページ（`index.html`・`guide/index.html`・`guide/*/index.html`）の先頭へ埋め込みます（開発サーバーでは React Refresh がインラインスクリプトを使うので付けません）。スクリプトは自サイト・`https://takushio2525.com/consent/`・Google タグだけを許し、インラインスクリプトは禁止しています（構造化データの `<script type="application/ld+json">` は実行されないデータなので対象外です）。外部のスクリプトや送信先を足すときは `csp.ts` を更新し、`npm test` と `npm run build` 後のブラウザのコンソールで CSP 違反が出ないことを確かめてください。meta の CSP では `frame-ancestors` は効きません。
 
 共有 URL（`?s=`）と LocalStorage から読んだ設定は `src/core/sanitize.ts` で型と範囲を検証してから使います。共有 URL は第三者が作れるので、文字数（2000 字かつ文字数×幅×高さ 200 万まで）と変数名・データ型に使える文字を制限し、UI から設定できない `prefix`・`suffix` は読み込まないようにしています。
 
@@ -119,9 +121,9 @@ GitHub Pages ではレスポンスヘッダを付けられないため、Content
 公開ページは `pages.ts` の `PAGES` に 1 行ずつ書きます。ビルドの入口（`vite.config.ts`）と `sitemap.xml`（ビルド時に生成。手書きのファイルは置かない）はここから作られます。`public/robots.txt` の `Sitemap:` がこの sitemap を指します。
 
 - **トップ（`index.html`）**: ツール本体は `#root` に描画されます。`#root` の下に、JS なしでも読める「できること・使い方ガイド・よくある質問」とフッターを素の HTML で置いています。`#root` は描画前から 1 画面ぶんの高さを持つ（`src/index.css`）ので、この部分はツールの描画で押し下げられてもレイアウトのずれになりません。
-- **使い方ガイド（`guide/*/index.html`）**: JS を使わない素の HTML です。出力例は実際にツールで出したもの、スケッチは Arduino Uno 向けにコンパイルを確かめたものだけを載せます。本文を書き換えたら `pages.ts` の `lastmod` と、ページの JSON-LD の `dateModified` を同じ日付に更新します（テストで照合します）。
-- **構造化データ**: トップは WebSite・WebApplication・FAQPage、ガイドは TechArticle・BreadcrumbList。作者は takushio2525.com の Person（`https://takushio2525.com/#person`）を参照します。FAQPage の質問と回答は画面の「よくある質問」と同じ文にします（テストで照合します）。
-- **広告枠を足すとき**: ガイドは本文の列と右の 300px の列に分かれています。枠は右の列か本文の `section` の間に、高さを決めて置くとほかの要素を押し下げません。トップはツールと紹介の間、または紹介の `section` の間に置きます。
+- **使い方ガイド（`guide/index.html` と `guide/*/index.html`）**: 素の HTML で、JS なしでも全部読めます（`public/guide-copy.js` がコードに「コピー」ボタンを足すだけ）。並び方を見比べる図と、LED に文字が流れる絵は CSS だけで動きます。見た目は `src/guide.css` で、ツール本体の `src/index.css` とは分けています。ツールの画面を変えたら、手順の写真（`public/guide-img/`）も撮り直してください。出力例は実際にツールで出したもの、スケッチは Arduino Uno 向けにコンパイルを確かめたものだけを載せます。本文を書き換えたら `pages.ts` の `lastmod` と、ページの JSON-LD の `dateModified` を同じ日付に更新します（テストで照合します）。コードと図に書いた配列は、コメントのドット絵を `src/core/encode.ts` で詰め直した値とテストで照らします。
+- **構造化データ**: トップは WebSite・WebApplication・FAQPage、ガイドの入口は CollectionPage、記事は TechArticle で、どちらも BreadcrumbList を付けます。作者は takushio2525.com の Person（`https://takushio2525.com/#person`）を参照します。FAQPage の質問と回答は画面の「よくある質問」と同じ文にします（テストで照合します）。
+- **広告枠を足すとき**: ガイドは本文の列（最大 44rem）と右の目次の列（216px）に分かれています。枠は本文の `section` の間に、高さを決めて置くとほかの要素を押し下げません。トップはツールと紹介の間、または紹介の `section` の間に置きます。
 
 `npm test` の `tests/seo.test.ts` が、全ページの canonical・OGP・構造化データ・内部リンク・JS なしで読める本文と、sitemap・robots.txt を検査します。
 
